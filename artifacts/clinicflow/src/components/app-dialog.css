@@ -59,3 +59,8 @@
 .filter-quick{display:flex;flex-wrap:wrap;gap:8px}
 .filter-quick [aria-pressed="true"]{border-color:var(--dq-blue);color:var(--dq-blue)}
 .filter-drawer-error{margin:0 0 12px}
+/* Optional header icon (Add/Edit Clinic Group reference). Existing tokens only; dialogs without an icon are unchanged. */
+.app-dialog-has-icon .app-dialog-header{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:0;align-items:center}
+.app-dialog-has-icon .app-dialog-header>:not(.app-dialog-icon):not(.app-dialog-close-wrap){grid-column:2}
+.app-dialog-has-icon .app-dialog-desc{margin-top:2px}
+.app-dialog-icon{grid-row:1/span 2;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:hsl(var(--primary)/.1);color:hsl(var(--primary))}

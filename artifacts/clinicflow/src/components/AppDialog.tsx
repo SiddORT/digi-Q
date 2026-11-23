@@ -38,6 +38,8 @@ export interface AppDialogProps {
   variant?: "modal" | "drawer";
   /** Stable launcher when an intermediate menu/dialog unmounts on selection. */
   returnFocusElement?: HTMLElement | null;
+  /** Optional decorative header icon (presentation only). */
+  icon?: React.ReactNode;
 }
 
 export function AppDialog({
@@ -51,6 +53,7 @@ export function AppDialog({
   size = "default",
   variant = "modal",
   returnFocusElement,
+  icon,
 }: AppDialogProps) {
   const [confirming, setConfirming] = useState(false);
   const [actionsHost,setActionsHost]=useState<HTMLDivElement|null>(null);
@@ -124,7 +127,7 @@ export function AppDialog({
       <DialogContent
         aria-label={title}
         aria-labelledby={undefined}
-        className={`app-dialog ${variant==="drawer"?"app-dialog-drawer":size==="medium"?"app-dialog-wide app-dialog-medium sm:max-w-[820px]":size==="wide"?"app-dialog-wide sm:max-w-5xl":"sm:max-w-2xl"} bg-white border border-border shadow-xl`}
+        className={`app-dialog${icon?" app-dialog-has-icon":""} ${variant==="drawer"?"app-dialog-drawer":size==="medium"?"app-dialog-wide app-dialog-medium sm:max-w-[820px]":size==="wide"?"app-dialog-wide sm:max-w-5xl":"sm:max-w-2xl"} bg-white border border-border shadow-xl`}
         {...(!description ? { "aria-describedby": undefined } : {})}
         aria-busy={busy || undefined}
         onOpenAutoFocus={() => {
@@ -156,6 +159,7 @@ export function AppDialog({
         }}
       >
         <DialogHeader className="app-dialog-header bg-slate-50/50 space-y-0" inert={confirming ? true : undefined}>
+          {icon&&<span className="app-dialog-icon" aria-hidden="true">{icon}</span>}
           <DialogTitle className="app-dialog-title text-foreground">{title}</DialogTitle>
           {description && (
             <DialogDescription className="app-dialog-desc text-muted-foreground">

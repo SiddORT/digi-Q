@@ -8,6 +8,25 @@ responsive/zoom checks and physical-device limitations.
 
 # Compact UI coverage and evidence
 
+## Add Clinic Group reference and separate assessment
+
+[A. Implementation and acceptance](clinic-group-reference-implementation.md)
+records token/field/role mapping, reconstructed before images, final desktop,
+short-height, tablet, phone, long-chip, dropdown and native 200% zoom evidence.
+Sixteen nonzoom scenarios passed across the final suite and one focused
+test-synchronization retry; dedicated native zoom passed separately. Existing
+compact-control tests passed 9/9, native-validation behavioral tests 6/6, and
+frontend typecheck/build passed. Five pre-existing source-test failures were
+reproduced unchanged. Phone/clear-layer/touch-footer repairs are the necessary
+shared changes; unrelated consumers were not rethemed.
+
+[B. Application-wide assessment](application-consistency-assessment.md)
+separately inventories equivalent control contracts, role/linked entrypoints,
+style owners, source cascade/portal risks, observed browser samples and
+intentional auth/public/output differences. The refreshed JSON inventory is
+source coverage only, not universal runtime acceptance. Hosted privileged,
+physical-device and non-Chromium paths remain unverified.
+
 ## Current tab-only presentation pass
 
 See [tab presentation coverage](tab-presentation-coverage.md) and

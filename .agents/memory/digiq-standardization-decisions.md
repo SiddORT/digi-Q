@@ -5,6 +5,18 @@ description: User-confirmed specification source, display-format ownership, and 
 
 Treat the DigiQ standardization prompt itself as the user's approved design specification. List conflicts for the user to decide rather than silently resolving them against older specifications.
 
+The newer Add Clinic Group screenshot approval authorizes the existing resource
+editor refinement plus a separately reported application-wide assessment, not a
+blanket rollout of its newer palette, radii or modal section arrangement.
+
+**Why:** The user approved implementation and assessment as distinct deliverables;
+the supplied stylesheet is an approximation of the image, not extracted CSS.
+
+**How to apply:** Preserve all existing fields and workflows, map the reference
+through scoped semantic tokens and existing components, and leave unrelated
+consolidation recommendations for separate approval. Do not replace registration
+with the resource editor or infer business powers from screenshot wording.
+
 Use icon-only secondary row actions with hover/focus tooltips, but retain labelled clinical primary actions. Booking QR access belongs in Booking Details, not a separate appointment-row action. Hidden-action menus must remain fully visible and usable.
 
 The approved follow-on puts Ticket & QR beside the booking reference and keeps it collapsed in reopened Details. Default tables use a status symbol beside the waiting number; selection uses a compact readable bulk toolbar. Downloads must be actual PDFs, not HTML.

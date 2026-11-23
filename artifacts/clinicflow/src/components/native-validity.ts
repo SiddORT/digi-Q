@@ -47,7 +47,7 @@ export function mergeInDomOrder(rhfErrors: Record<string, unknown>, issues: Nati
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type RhfLike = { handleSubmit: (...args: any[]) => (e?: any) => Promise<void>; setError: (name: any, error: { type: string; message: string }) => void };
+type RhfLike = { handleSubmit: (...args: any[]) => (e?: any) => Promise<void>; setError: (name: any, error: { type: string; message: string }) => void; clearErrors?: (name?: any) => void; formState?: { errors?: Record<string, any> } };
 
 /** Drop-in for `form.handleSubmit(onValid, onInvalid)` on a `noValidate` form: native failures block submit and reach onInvalid. */
 export function submitWithNativeChecks<V = Record<string, any>>(form: RhfLike, onValid: (values: V) => unknown, onInvalid?: (errors: any) => void) {
@@ -55,6 +55,10 @@ export function submitWithNativeChecks<V = Record<string, any>>(form: RhfLike, o
     const elements = Array.from(event.currentTarget.elements) as unknown as ConstraintElement[];
     const issues = nativeInvalidFields(elements);
     const domNames = elements.map(e => e.name || e.id || "").filter(Boolean);
+    // A native failure set on a previous submit is cleared once that control is valid again.
+    // Without this, a DOM-only key (e.g. an id with no registered field) blocks every later submit.
+    for (const [name, error] of Object.entries(form.formState?.errors || {}))
+      if (error?.type === "native" && !issues.some(i => i.name === name)) form.clearErrors?.(name);
     const fail = (errors: Record<string, unknown>) => {
       for (const i of issues) if (!errors[i.name]) form.setError(i.name, { type: "native", message: i.message });
       onInvalid?.(mergeInDomOrder(errors, issues, domNames));

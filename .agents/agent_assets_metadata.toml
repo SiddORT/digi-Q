@@ -540,3 +540,59 @@ mtime_ms = 1793365585695
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/1513de5b-bc80-4323-a0a8-fbb54c5e2e28/c8002988-28e8-4096-bea0-3029bb5a0d18"
 storage_version_token = "1793365646282407"
 content_type = "image/png"
+
+[[outputs]]
+id = "CWHYWxfEO-_2U6W3MjqM4"
+uri = "file://artifacts/clinicflow/generated-artifacts/clinic-group-reference/before-desktop-1440x900.png"
+type = "image"
+title = "Before — clinic editor"
+description = "Untouched source rendered with application styles and fictional fixtures at 1440×900."
+logical_id = "1d42ad4b-af20-4d55-b71e-f6ff3c9ef15d"
+content_hash = "sha256:9315d4ca44ea0d345d924f81314b9767bce25fa0bd8a28f9ab6bc3d29ecc3812"
+size = 67969
+mtime_ms = 1795184539366
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/1d42ad4b-af20-4d55-b71e-f6ff3c9ef15d/2082fcc7-4e8c-44d9-a8ec-a0aea8924485"
+storage_version_token = "1795187077805359"
+content_type = "image/png"
+
+[[outputs]]
+id = "yMSPCWTNXmFSv20PlP2Ge"
+uri = "file://artifacts/clinicflow/generated-artifacts/clinic-group-reference/after-desktop-1440x900.png"
+type = "image"
+title = "After — Add Clinic Group"
+description = "Existing editor with the approved section treatment; extra fields and behavior retained."
+logical_id = "39faa68f-3702-4d29-acc3-5c65e7833d3f"
+content_hash = "sha256:56f32a7f440853c186d2586363042fde9cea892264f749fb3a91644ee3ab15bb"
+size = 90361
+mtime_ms = 1795186693560
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/39faa68f-3702-4d29-acc3-5c65e7833d3f/288c4eac-e27d-4ee6-bcd9-a0133762090f"
+storage_version_token = "1795187079279004"
+content_type = "image/png"
+
+[[outputs]]
+id = "ajMyxnYs7AV5NKEODJBUV"
+uri = "file://artifacts/clinicflow/generated-artifacts/clinic-group-reference/after-desktop-1440x900-scrolled.png"
+type = "image"
+title = "After — address, ownership and status"
+description = "Scrolled desktop modal showing the retained fields and paired Assignment and Status sections."
+logical_id = "b744be71-f9a3-4c1e-a35a-1dabd186b524"
+content_hash = "sha256:b900534a5153a9cd52d1bb9e59489ce70c2d4eb85870d343f34ab874a80b0551"
+size = 101351
+mtime_ms = 1795186693670
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/b744be71-f9a3-4c1e-a35a-1dabd186b524/c1213208-9285-44f8-883a-1c5e590e574b"
+storage_version_token = "1795187080639720"
+content_type = "image/png"
+
+[[outputs]]
+id = "KZFd1kTPvdIXeGVeEC80B"
+uri = "file://artifacts/clinicflow/generated-artifacts/clinic-group-reference/after-mobile-long-chips.png"
+type = "image"
+title = "Mobile — long speciality selections"
+description = "390px Chromium fixture: growing chips, readable text and a reachable 44px action footer."
+logical_id = "a4c4f7e0-3521-4f21-82c6-b7e5ef030737"
+content_hash = "sha256:786e875f38dac585a2b86da6ffb9383e7ad3a29bbc4c0c176788692671b3b7d0"
+size = 62651
+mtime_ms = 1795186726382
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/a4c4f7e0-3521-4f21-82c6-b7e5ef030737/4f987751-b3b7-4340-abef-0a2e44ca2def"
+storage_version_token = "1795187081966509"
+content_type = "image/png"

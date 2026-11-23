@@ -118,6 +118,12 @@ This refines the existing branding; it is not a new design system.
   booking recovery rebuild is authorized by this checklist.
 
 ## Justified exceptions
+- The approved Add Clinic Group reference uses an opt-in semantic token variant
+  (9px controls, 12px dialog, pale-blue icon strips) on the existing resource
+  editor and its portaled menus. Root tokens and unrelated workflows stay
+  unchanged; ordinary 40px/44px control sizing is retained. See
+  [implementation mapping and evidence](clinic-group-reference-implementation.md)
+  and the separate [application assessment](application-consistency-assessment.md).
 - Public hero artwork and reception display typography are presentation surfaces,
   not fields; preserve their content-appropriate scale.
 - Check/radio/switch track geometry is deliberately smaller than touch targets.

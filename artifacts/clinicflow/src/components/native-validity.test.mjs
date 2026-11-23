@@ -60,6 +60,38 @@ test("custom validators are unchanged: the repro email still fails the registere
   assert.equal(validators.validateEmail("asha@example.com"), undefined);
 });
 
+test("correcting a DOM-only required control clears only its stale native error before retry", async () => {
+  const errors = {};
+  const cleared = [];
+  const form = {
+    formState: { errors },
+    setError(name, error) { errors[name] = error; },
+    clearErrors(name) { cleared.push(name); delete errors[name]; },
+    handleSubmit(ok, bad) {
+      return async () => Object.keys(errors).length ? bad({ ...errors }) : ok({ name: "Fictional Clinic" });
+    },
+  };
+  let saves = 0;
+  const submit = nv.submitWithNativeChecks(form, () => { saves++; });
+  const address = el("", { valid: false, valueMissing: true }, { id: "input-address" });
+  await submit(submitEvent([address]));
+  assert.equal(saves, 0);
+  assert.equal(errors["input-address"].type, "native");
+  // Still invalid: retry must neither clear the error nor save.
+  await submit(submitEvent([address]));
+  assert.equal(saves, 0);
+  assert.deepEqual(cleared, []);
+  address.validity = valid;
+  errors.owner = { type: "validate", message: "Choose an eligible owner." };
+  await submit(submitEvent([address]));
+  assert.deepEqual(cleared, ["input-address"]);
+  assert.equal(errors.owner.message, "Choose an eligible owner.", "registered validation is not cleared");
+  assert.equal(saves, 0);
+  delete errors.owner;
+  await submit(submitEvent([address]));
+  assert.equal(saves, 1, "corrected form can use the original success handler");
+});
+
 test("all tabbed/stepped forms opt out of browser validation and route through the shared checks", () => {
   const editor = read("../resources.tsx");
   assert.match(editor, /<form className="form-grid field-grid" noValidate [^>]*onSubmit=\{submitWithNativeChecks\(form,values=>/);

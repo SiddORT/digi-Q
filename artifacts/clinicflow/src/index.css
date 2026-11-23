@@ -688,7 +688,7 @@
  .pagination{padding:8px 8px}
 }
 /* Single owner for 44px touch targets: narrow viewports and coarse pointers. */
-@media(max-width:767px),(pointer:coarse){.pagination button,.pagination select{min-height:44px!important}.pagination button{min-width:44px}.searchable-select-clear{min-width:44px!important;min-height:44px!important}.searchable-select-options [cmdk-item]{min-height:44px}}
+@media(max-width:767px),(pointer:coarse){.pagination button,.pagination select{min-height:44px!important}.pagination button{min-width:44px}.searchable-select-clear{position:relative}.searchable-select-clear::after{content:"";position:absolute;inset:-10px}.searchable-select-options [cmdk-item]{min-height:44px}}
 
 @layer components {
   button:disabled, input:disabled, select:disabled, textarea:disabled { color: var(--text-disabled); }
@@ -879,7 +879,9 @@
   .workspace .form-grid, .app-dialog .form-grid { grid-template-columns: 1fr; }
 }
 .phone-input{grid-template-columns:minmax(6.5rem,9rem) minmax(0,1fr);align-items:start}
-@media (max-width:480px){.phone-input{grid-template-columns:minmax(5.5rem,7rem) minmax(0,1fr)}}
+/* Country code stays on one line: value + clear + chevron need ~8.5rem with touch-sized clear. */
+@media (max-width:480px){.phone-input{grid-template-columns:minmax(8.5rem,9rem) minmax(0,1fr)}}
+.phone-input .searchable-select-field span[id$="-value"]{white-space:nowrap}
 
 /* Compact workspace bars (schedules, settings scope, hints). Counts/state left, actions right. */
 .section-nav{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 4px;flex:0 1 auto;min-width:0}

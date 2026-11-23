@@ -15,6 +15,48 @@
 .editor-container .form-intro{margin:0 0 4px;font-size:var(--type-label)}
 .editor-container>form.form-grid{gap:12px}
 
+/* ---- Clinic Group editor (approved reference): pale-blue icon strips; Assignment beside Status.
+   Scoped semantic variant: the reference values re-bind the EXISTING tokens only inside this
+   dialog (primary #1557BD, border #CFDBED, strip #E3EDFC, control 9px, section/dialog 12px).
+   :root, other dialogs and other Editor consumers keep #1552B0 / 8px. ---- */
+/* Exact HSL of #1557BD / #CFDBED / #E3EDFC. Portaled menus receive data-ui-variant via UiVariantContext. */
+:is(.app-dialog:has(form[data-editor-kind=clinic]),.dq-popover[data-ui-variant=clinic-reference]){
+  --primary:216.43 80% 41.18%;--dq-blue:#1557BD;--border:216 45.45% 87.06%;--input:216 45.45% 87.06%;
+  --clinic-ref-strip:216 80.65% 93.92%;--dq-blue-strong:#10499F;--ring:215.38 70.91% 56.86%;--surface-hover:#E7F0FF;--ink:#14294B;--soft:#536783;--foreground:217.09 57.89% 18.63%;--muted-foreground:215 22.43% 41.96%;--radius-control:9px;--radius:9px;--radius-md:9px;--radius-lg:9px;
+}
+.app-dialog:has(form[data-editor-kind=clinic]){border-radius:12px}
+.app-dialog:has(form[data-editor-kind=clinic]) :is(input,textarea,button):focus-visible,
+.dq-popover[data-ui-variant=clinic-reference] :is(input,button):focus-visible{outline-color:hsl(var(--ring))}
+.app-dialog:has(form[data-editor-kind=clinic]) :is(input,textarea):focus:not([aria-invalid=true]){border-color:hsl(var(--ring))}
+.app-dialog:has(form[data-editor-kind=clinic]) .searchable-select-chip{background:var(--surface-hover);border-color:hsl(var(--border));color:var(--ink)}
+/* Classification: Category beside Specialities using ClinicMetadataFields' own children. */
+@container (min-width:560px){
+  .editor-container form[data-editor-kind=clinic] [data-testid=clinic-metadata-fields]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;align-items:start}
+  .editor-container form[data-editor-kind=clinic] [data-testid=clinic-metadata-fields]>:not(.searchable-select-field):not(.searchable-multi-select-field){grid-column:1/-1}
+}
+.editor-container form[data-editor-kind=clinic].form-grid{gap:12px}
+.editor-container form[data-editor-kind=clinic] .editor-group{padding:0 0 12px;overflow:visible}
+.editor-container form[data-editor-kind=clinic] .editor-group-grid{row-gap:0;column-gap:16px}
+.editor-container form[data-editor-kind=clinic] .field-grid>.form-field.field-cell{margin-bottom:4px}
+.editor-container form[data-editor-kind=clinic] .editor-group-hint{flex-basis:100%;margin-top:-2px}
+.editor-container form[data-editor-kind=clinic] textarea{min-height:64px}
+.editor-container form[data-editor-kind=clinic] .editor-group-grid>[data-field-width=adminId]{grid-column:1/-1}
+.editor-container form[data-editor-kind=clinic] .editor-group-head{margin:0 0 8px;padding:6px 16px;background:hsl(var(--clinic-ref-strip));border-bottom:1px solid hsl(var(--border));border-radius:11px 11px 0 0}
+.editor-container form[data-editor-kind=clinic] .editor-group-head .editor-section{font-size:var(--type-body)}
+.editor-container form[data-editor-kind=clinic] .editor-group-icon{display:inline-flex;color:hsl(var(--primary))}
+.editor-container form[data-editor-kind=clinic] .editor-group-grid{padding:0 16px}
+/* Reuses the shared 6/12-track editor grid (compact-workspace.css); no second grid definition. */
+@container (min-width:560px){
+  .editor-container form[data-editor-kind=clinic] .editor-group-grid>[data-field-width=phone]{grid-column:span 3}
+  .editor-container form[data-editor-kind=clinic].field-grid>[data-editor-group=assignment-and-scope]{grid-column:1/5}
+  .editor-container form[data-editor-kind=clinic].field-grid>[data-editor-group=status]{grid-column:5/-1}
+}
+@container (min-width:900px){
+  .editor-container form[data-editor-kind=clinic] .editor-group-grid>[data-field-width=phone]{grid-column:span 6}
+  .editor-container form[data-editor-kind=clinic].field-grid>[data-editor-group=assignment-and-scope]{grid-column:1/9}
+  .editor-container form[data-editor-kind=clinic].field-grid>[data-editor-group=status]{grid-column:9/-1}
+}
+
 /* ---- One label baseline for every field type (FormField, legacy label, address parts) ---- */
 .editor-container .field-grid,.editor-container .editor-group-grid,.profile-compact .field-grid{align-items:start}
 .form-field{display:flex;flex-direction:column;gap:4px;min-width:0}

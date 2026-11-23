@@ -115,10 +115,13 @@ button:is(.dq-checkbox,.dq-radio)::after{content:"";position:absolute;inset:-13p
  * workspace buttons. Their option lists retain independent row sizing. */
 .searchable-select-control,
 :is(.workspace,.app-dialog,.auth-card,.registration-card) .searchable-select-control{
+  /* Internal z-0/z-20 layers (trigger, value, clear) stay inside the control; they must not
+   * paint over the dialog's sticky footer. */
+  isolation:isolate;
   min-height:var(--control-md);padding-block:6px;line-height:1.4;
 }
 .searchable-multi-select-control,
-:is(.workspace,.app-dialog,.auth-card,.registration-card) .searchable-multi-select-control{
+:is(.workspace,.app-dialog,.auth-card,.registration-card) .searchable-multi-select-control{isolation:isolate;
   min-height:var(--control-md);height:auto;padding-block:4px;line-height:1.4;box-sizing:border-box;max-width:100%;
 }
 .dq-popover{max-width:calc(100vw - 16px);max-height:var(--radix-popover-content-available-height,80dvh);overflow-y:auto;overscroll-behavior:contain}
@@ -223,7 +226,11 @@ a.text-link:visited{color:#514185}
   :is(.workspace,.app-dialog,.auth-card,.registration-card) :is(.searchable-select-control,.searchable-multi-select-control){min-height:44px}
   :is(.workspace,.app-dialog) button.dq-select-trigger,button.dq-select-trigger{min-height:44px;height:44px}
   :is(.workspace,.app-dialog) button.icon-action{width:44px;min-width:44px;height:44px;min-height:44px}
+  /* Clear stays a 24px glyph; its 44px touch target is the ::after overlay (index.css touch block), so it cannot
+   * grow the control or squeeze the value (the "+91 IN" one-character-per-line wrap). */
+  :is(.workspace,.app-dialog,.auth-card,.registration-card) .searchable-select-control button.searchable-select-clear{width:24px;min-width:24px;height:24px;min-height:24px}
   .form-actions :is(button,a.button),.workspace .form-actions :is(button,a.button),
+  :is(.app-dialog-body .form-footer,.app-dialog-footer) :is(button,.button),
   :is(.workspace,.app-dialog) button.field-action{min-height:44px}
   [data-slot=input-group]{min-height:44px}
   :is(.workspace,.app-dialog) [data-slot=input-group]>input[data-slot=input-group-control]{min-height:42px;height:42px}

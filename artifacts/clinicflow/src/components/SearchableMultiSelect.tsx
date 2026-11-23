@@ -178,7 +178,7 @@ export function SearchableMultiSelect({
               value.map((v) => (
                 <span
                   key={v}
-                  className="inline-flex min-w-0 max-w-full items-center gap-1 rounded-md bg-teal-50 border border-teal-100 px-2 py-1 text-xs font-medium text-teal-800 pointer-events-auto"
+                  className="searchable-select-chip inline-flex min-w-0 max-w-full items-center gap-1 rounded-md bg-teal-50 border border-teal-100 px-2 py-1 text-xs font-medium text-teal-800 pointer-events-auto"
                 >
                   <span className="min-w-0 break-words pointer-events-none">
                     {displayLabel(v)}
