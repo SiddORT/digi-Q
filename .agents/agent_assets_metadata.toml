@@ -601,14 +601,14 @@ content_type = "image/png"
 id = "HdysiYOpX-7g5KOAOamOI"
 uri = "file://generated-artifacts/clinicflow-styling/clinicflow-complete-styling.zip"
 type = "unspecified"
-title = "Complete styling export — ZIP download"
-description = "Current ClinicFlow/DigiQ styling snapshot: all 51 first-party stylesheets, component presentation context, indexes and reviewer instructions. Download and unzip, then open INDEX.html."
+title = "Complete ClinicFlow / DigiQ styling export"
+description = "Verified ZIP containing 347 files, including sources, context, indexes and documentation. Existing export; no application code changes."
 logical_id = "8f25cf7a-494b-454a-a68d-ac5885515bab"
 content_hash = "sha256:eac0888f2e40ff7570ce259fd144d76217219b0f9d4c8387b55bbf86ddbbd5c7"
 size = 1387641
 mtime_ms = 1795503848453
-storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/8f25cf7a-494b-454a-a68d-ac5885515bab/120dbb89-3406-4ccf-986d-e7a0bbfb9768"
-storage_version_token = "1795503858820009"
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/8f25cf7a-494b-454a-a68d-ac5885515bab/3b8a01d9-10bd-4a13-be02-77b97d9b423f"
+storage_version_token = "1795508269881029"
 content_type = "application/octet-stream"
 
 [[outputs]]
