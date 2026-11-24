@@ -30,6 +30,8 @@ Complete selectors, inline expressions and state evidence are searchable; the re
 
 There is no separate stylesheet in that renderer to merge into browser defaults. Vite's HTML shell references the product stylesheet pipeline and external font links. Server middleware and build config determine injection/loading, not a standalone alternate theme. Shared libraries were searched for presentation sources; API/schema/database code is not copied merely because it is in a shared package.
 
+The original frontend build-server script is bundled under `sources/artifacts/clinicflow/build-server.mjs`. Production entry and public middleware imports are separately available as `context/artifacts/clinicflow/server.ts.imports.md`, `context/lib/public-pages/src/server.ts.imports.md` and `context/lib/public-pages/src/index.ts.imports.md`. These identify integration dependencies without exporting request handlers or executing them.
+
 ## 3. Email only — never browser defaults
 
 Sanitized presentation context is under:

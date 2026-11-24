@@ -4,6 +4,9 @@ This is a **source snapshot, not a redesign**. No application CSS, component beh
 
 ## Start here
 
+**Upload `clinicflow-complete-styling.zip`, not the repository's `docs/styling-export/` folder.** That tracked folder contains guides only; it is **not the standalone export**. The complete delivery is generated at `generated-artifacts/clinicflow-styling/` (repository-relative, deliberately ignored by Git and deployment). The paths below are relative to the ZIP's extracted `clinicflow-styling/` folder, or the equivalent generated `snapshot/` directory.
+
+- `DELIVERY.md`: delivery mismatch findings, packaging contract, dependency audit and limitations.
 - `INDEX.html`: self-contained, offline readable overview.
 - `sources/`: complete first-party stylesheets, preserving their original application paths. Nothing is pruned as apparently unused.
 - `reference/COMBINED-VERBATIM-NOT-RUNTIME.css.txt`: all first-party stylesheet files with original boundaries and hashes, **in alphabetical inventory order, not runtime cascade order**. It is NOT an executable replacement stylesheet. It intentionally retains imports and build directives.
@@ -24,6 +27,7 @@ This is a **source snapshot, not a redesign**. No application CSS, component beh
 - `indexes/source-discovery.json`: enumerated source candidates, included CSS and explicit excluded stylesheet paths.
 - `manifest.json`: snapshot ID, source commit, source/export hashes, scope and unresolved dependencies.
 - `VERIFICATION.md`, `verification.json`: source reconciliation, byte equality, privacy limitations and unchanged-application checks.
+- `CHECKSUMS.json`: SHA-256 inventory of **every** delivered file except the checksum inventory itself. The archive's independent SHA-256 is recorded beside the ZIP.
 
 ## Why CSS alone is insufficient
 
@@ -41,8 +45,12 @@ Static source evidence is **not** a rendered audit. No single loaded page can es
 
 ## Reproduce and verify
 
-Run `node scripts/export-styling.mjs` from the repository root with the existing workspace dependencies installed. The exporter refuses to overwrite an existing snapshot; move an earlier delivery aside before making a new one. Output goes only to the ignored `generated-artifacts/clinicflow-styling/` directory, apart from the tracked verification summary.
+Run `node scripts/export-styling.mjs` from the repository root with the existing workspace dependencies, Node.js, Python 3 and Git installed. No app server, credentials or network access are required. The exporter builds in an isolated staging directory, checks a **fresh extraction**, then replaces the existing delivery. It preserves the previous complete delivery in an ignored sibling directory named `clinicflow-styling.previous-<timestamp>`. A generation/validation failure leaves the previous delivery untouched. A concurrent export is refused; only remove a leftover `.lock` directory after confirming no exporter is running. Output is ignored, apart from the tracked verification summary.
 
-The delivery directory contains the ZIP, its SHA-256/CRC/content-equality report, and the unpacked snapshot. The ZIP expands into a single `clinicflow-styling/` folder; original source paths are nested under `sources/` or `context/`.
+The delivery directory contains the ZIP, its SHA-256/CRC/content-equality report, the generating snapshot and a retained fresh extraction under `extracted/clinicflow-styling/`. The ZIP expands into a single `clinicflow-styling/` folder; original source paths are nested under `sources/` or `context/`.
+
+To independently check an existing ZIP, run `python3 scripts/styling-delivery.py verify generated-artifacts/clinicflow-styling/clinicflow-complete-styling.zip --workspace .`. This extracts it into a new temporary directory and checks its contents and source freshness. Omit `--workspace .` when reviewing offline without the original repository; package integrity is checked, but freshness against today's sources cannot then be established. Compare the printed ZIP hash with the separately supplied report before reviewing. A checksum inventory detects corruption, not malicious coordinated replacement; it is not a digital signature.
+
+Packaging regressions: `node --test scripts/styling-export-context.test.mjs scripts/styling-delivery-transaction.test.mjs` and `python3 scripts/styling-delivery.test.py`.
 
 Before requesting implementation, provide reference screenshots or expected layouts and priorities. This export does **not** claim the user's desired final appearance has already been fully specified.

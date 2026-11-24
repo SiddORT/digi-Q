@@ -9,9 +9,10 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { extractContext } from "./styling-export-context.mjs";
+import { replaceDelivery } from "./styling-delivery-transaction.mjs";
 
+function exportSnapshot(output) {
 const root = "artifacts/clinicflow";
-const output = "generated-artifacts/clinicflow-styling";
 const snapshot = `${output}/snapshot`;
 const require = createRequire(realpathSync(`${root}/node_modules/vite/package.json`));
 const postcss = require("postcss");
@@ -49,6 +50,7 @@ function resolve(from, spec) {
   let target = spec.startsWith("@/") ? `${root}/src/${spec.slice(2)}` :
     spec.startsWith(".") ? normalize(join(dirname(from), spec)) : null;
   if (spec === "@workspace/public-pages") target = "lib/public-pages/src/index.ts";
+  if (spec === "@workspace/public-pages/server") target = "lib/public-pages/src/server.ts";
   if (!target) return null;
   return [target, ...[".tsx", ".ts", ".jsx", ".js", ".mjs", "/index.ts", "/index.tsx"].map(e => target + e)].find(existsSync) || null;
 }
@@ -139,6 +141,14 @@ json("indexes/pseudo-and-attribute-tokens.json", selectors.flatMap(s => {
 }));
 const configs = [`${root}/index.html`, `${root}/package.json`, "lib/public-pages/package.json"];
 for (const f of configs) capture(f, `sources/${f}`, "verbatim-build-context");
+capture(`${root}/build-server.mjs`, `sources/${root}/build-server.mjs`, "verbatim-build-configuration");
+// Integration-only imports: do not copy server handlers or evaluate configuration.
+for (const f of [`${root}/server.ts`, "lib/public-pages/src/server.ts", "lib/public-pages/src/index.ts"]) {
+  const cx = extractContext(f, read(f));
+  capture(f, `context/${f}.imports.md`, "sanitized-integration-imports",
+    `# Integration imports: ${f}\n\nImports only; original line numbers, not a runnable server. Middleware and request/data handling intentionally omitted.\n\n` +
+    cx.imports.map(i => `${i.line}: ${i.code}`).join("\n") + "\n");
+}
 // Pure styling helpers / bounded token section: no patient content model.
 capture(`${root}/src/lib/utils.ts`, `sources/${root}/src/lib/utils.ts`, "verbatim-class-merge-helper");
 for (const f of [`${root}/src/components/row-menu-position.ts`]) {
@@ -158,7 +168,7 @@ capture("pnpm-workspace.yaml", "context/pnpm-workspace.catalog.yaml.txt", "catal
 // Resolved package versions without the unfiltered lockfile or dependency source tree.
 const pkg = JSON.parse(read(`${root}/package.json`));
 for (const [name, declared] of Object.entries({ ...pkg.dependencies, ...pkg.devDependencies })) {
-  if (!/tailwind|radix|theme|animate|clsx|class-variance|sonner|vaul|cmdk|recharts|framer|resizable|day-picker|input-otp|lucide|html2canvas|jspdf|vite|react$|react-dom/.test(name)) continue;
+  if (!/tailwind|radix|theme|animate|clsx|class-variance|sonner|vaul|cmdk|recharts|framer|resizable|day-picker|input-otp|lucide|html2canvas|jspdf|vite|react$|react-dom|qrcode|react-icons|embla|esbuild/.test(name)) continue;
   const p = `${root}/node_modules/${name}/package.json`;
   dependencies.push({ package: name, declared, resolved: existsSync(p) ? JSON.parse(read(p)).version : null });
 }
@@ -212,7 +222,7 @@ json("indexes/controls.json", controls);
 const duplicate = new Map();
 for (const s of selectors) { const a = duplicate.get(s.selector) || []; a.push({ path: s.path, line: s.line, contexts: s.contexts }); duplicate.set(s.selector,a); }
 json("indexes/repeated-selectors.json", [...duplicate].filter(([,v]) => v.length > 1).map(([selector, occurrences]) => ({ selector, occurrences, interpretation: "Potential overlap, not a proven computed-style conflict; check layers, predicates, properties, specificity and runtime loading." })));
-for (const f of ["README.md", "CASCADE.md", "HANDOFF.md", "SECTIONS.md", "CONTROL-STATES.md"]) {
+for (const f of ["README.md", "CASCADE.md", "HANDOFF.md", "SECTIONS.md", "CONTROL-STATES.md", "DELIVERY.md"]) {
   capture(`docs/styling-export/${f}`, f, "review-guide");
 }
 const stateMd = Object.entries(stateIndex).map(([state, matches]) =>
@@ -226,10 +236,13 @@ write(`${snapshot}/CONTROL-INVENTORY.md`, "# Control inventory\n\n" +
     hits.slice(0,8).map(e => `- \`${e.path}:${e.line}\` (${e.kind})`).join("\n")).join("\n\n") +
   "\n\n## Coverage qualifications\n\nSee CONTROL-STATES.md for implemented families versus gaps. Native color, month and week inputs have no dedicated semantic sizing in compact-ui.css; generic input rules/native chrome can apply. Range is intentionally excluded from that family, but clinic-settings.css has native range styling and the retained Radix Slider primitive has utility styling. Retained primitives are not necessarily mounted by any production route. Native `:optional`, `:valid`, `:indeterminate` and autofill need individual review where the state index has no CSS/utility evidence; a required prop or error message alone is not styling for those native pseudo-classes. OTP uses ordinary one-time-code inputs and retained InputOTP utility definitions; email OTP is separate.\n");
 json("indexes/source-discovery.json", { scannedSourceCandidates: candidates, discoveredCss: cssFiles, excludedStyleFiles: excluded,
+  presentationContextSources: sources.filter(s => s.kind === "sanitized-presentation-excerpts").map(s => s.path),
+  candidateDispositions: candidates.map(path => ({path, disposition: sources.some(s => s.path === path && s.kind === "sanitized-presentation-excerpts") ? "sanitized presentation exported" : contexts.has(path) ? "no retained presentation entries; imports may remain in graph" : "no supported presentation marker; business/data source omitted"})),
+  exportedSourceInventory: sources.map(({path, exportedPath, kind}) => ({path, exportedPath, kind})),
   policy: "All nonignored tracked and untracked source paths inspected; no environment values, live records, browser sessions or build artifacts read. Ignore rules and explicit exclusions are part of the scope." });
 const identity = sha(cssFiles.map(f => `${f}:${sha(read(f))}`).join("\n") + sources.map(s => `${s.path}:${s.sourceSha256}`).join("\n"));
 const manifest = {
-  schemaVersion: 1, snapshotId: `clinicflow-styling-${identity.slice(0,16)}`, createdAt: new Date().toISOString(),
+   schemaVersion: 2, snapshotId: `clinicflow-styling-${identity.slice(0,16)}`, createdAt: new Date().toISOString(),
   sourceCommit: git("rev-parse", "HEAD"), sourceWorkingTreeStatusAtCapture: git("status", "--short"),
   scope: "ClinicFlow/DigiQ first-party browser styles, shared presentation, server email and printable tickets. No redesign.",
   combinedReferenceOrder: "Alphabetical original CSS paths, never runtime cascade order; embedded CSS is indexed separately.",
@@ -240,7 +253,7 @@ const manifest = {
 json("manifest.json", manifest);
 // Make a standalone safe HTML overview; it never executes source or fetches assets.
 const escape = s => s.replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
-const overview = ["README.md","SECTIONS.md","CONTROL-INVENTORY.md","CONTROL-STATES.md","STATE-INVENTORY.md","CASCADE.md","HANDOFF.md"];
+const overview = ["README.md","DELIVERY.md","SECTIONS.md","CONTROL-INVENTORY.md","CONTROL-STATES.md","STATE-INVENTORY.md","CASCADE.md","HANDOFF.md"];
 write(`${snapshot}/INDEX.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClinicFlow full styling snapshot</title><style>body{font:15px/1.6 system-ui,sans-serif;color:#172a4a;background:#f3f7fc;margin:0}main{max-width:1080px;margin:auto;padding:28px}article{background:white;border:1px solid #ccd7e6;border-radius:12px;padding:24px;margin:20px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui,sans-serif}a{color:#1552b0}a:focus-visible{outline:2px solid #1552b0}</style><main><h1>ClinicFlow / DigiQ — complete styling source snapshot</h1><p>${escape(manifest.snapshotId)} · ${cssFiles.length} first-party stylesheets · ${selectors.length} CSS rule records · ${jsx.length} markup records</p><p>Source-only handoff. No application styling or behavior changed. Open this index offline; the archive also contains searchable JSON evidence and path-preserving source files.</p><nav>${overview.map(f => `<a href="#${f}">${f}</a>`).join(" · ")}</nav>${overview.map(f => `<article id="${f}"><h2>${f}</h2><pre>${escape(read(`${snapshot}/${f}`))}</pre></article>`).join("")}<article><h2>Complete path-preserving stylesheet list</h2><pre>${escape(cssFiles.join("\n"))}</pre></article></main></html>`);
 const missing = cssFiles.filter(f => !sources.some(s => s.path === f && s.kind === "verbatim-css"));
 const altered = [...baseline].filter(([f,h]) => sha(readFileSync(f)) !== h).map(([f]) => f);
@@ -276,25 +289,17 @@ const verificationText = `# Snapshot verification\n\nSnapshot: ${manifest.snapsh
   `- ${verification.sourceFilesWithContext} files have sanitized presentation excerpts; original source hashes retained.\n` +
   `- ${baseline.size} application/shared source files compared: **zero changed**.\n` +
   "- Export hashes and conservative secret-pattern scan passed. No live data or environment values accessed.\n" +
-  "- Archive CRC/readability and extracted content hashes are checked by the final packaging pass (see DELIVERY-VERIFICATION.json beside the archive).\n" +
+  "- The packaging gate verifies CRC, fresh extraction, every delivered file checksum, manifest/discovery coverage, internal bundle references and current source hashes. See DELIVERY-VERIFICATION.json beside the ZIP.\n" +
   "- Rendered checks: **not performed**. This is a read-only source export, not an application release or a claim of cross-role state coverage.\n" +
   "- Scope/exclusions/dynamic limits: manifest.json. Full discovery reconciliation: indexes/source-discovery.json.\n";
 write(`${snapshot}/VERIFICATION.md`, verificationText);
-// Durable tracked evidence survives exclusion of generated delivery files.
-write("docs/styling-export/VERIFICATION.md", verificationText);
-execFileSync("python3", ["-c", `
-import pathlib,zipfile,json,hashlib
-base=pathlib.Path("${output}"); src=base/"snapshot"; archive=base/"clinicflow-complete-styling.zip"
-files=sorted(p for p in src.rglob("*") if p.is_file())
-with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED) as z:
- for p in files: z.write(p,"clinicflow-styling/"+str(p.relative_to(src)))
-with zipfile.ZipFile(archive) as z:
- assert z.testzip() is None
- assert len(z.namelist())==len(files)
- for p in files:
-  assert z.read("clinicflow-styling/"+str(p.relative_to(src)))==p.read_bytes()
-report={"archive":str(archive),"sha256":hashlib.sha256(archive.read_bytes()).hexdigest(),"bytes":archive.stat().st_size,"files":len(files),"crc":"passed","everyEntryMatchesSnapshot":True}
-(base/"DELIVERY-VERIFICATION.json").write_text(json.dumps(report,indent=2)+"\\n")
-print(json.dumps(report))
-`], { stdio: "inherit" });
+execFileSync("python3", ["scripts/styling-delivery.py", "package", output, "--workspace", "."], { stdio: "inherit" });
 console.log(JSON.stringify(verification, null, 2));
+}
+
+const destination = "generated-artifacts/clinicflow-styling";
+replaceDelivery(destination, exportSnapshot);
+const report = readFileSync(`${destination}/DELIVERY-VERIFICATION.json`, "utf8");
+writeFileSync("docs/styling-export/VERIFICATION.md",
+  readFileSync(`${destination}/snapshot/VERIFICATION.md`, "utf8") +
+  "\n## Independently extracted delivery evidence\n\nUpload **clinicflow-complete-styling.zip**, not this documentation directory.\n\n```json\n" + report + "```\n");

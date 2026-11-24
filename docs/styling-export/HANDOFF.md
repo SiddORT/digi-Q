@@ -1,5 +1,7 @@
 # Instructions for the external UI/CSS reviewer
 
+**Required input: the full clinicflow-complete-styling.zip**, not the tracked documentation-only folder. Confirm the ZIP size/hash against the supplied delivery report; after extraction, sources, context, indexes, reference, supporting-third-party, manifest and checksums must be present. See `DELIVERY.md` for the exact boundary and integrity-check commands in `README.md`.
+
 Please assess the supplied ClinicFlow/DigiQ styling snapshot and return recommendations first. **This is not permission to redesign or rewrite the application.** The expected final visual design is not fully specified: request reference screenshots, desired layouts, affected roles, viewport sizes and priorities before choosing new visual values.
 
 ## Preferred approach

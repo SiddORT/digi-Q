@@ -601,14 +601,14 @@ content_type = "image/png"
 id = "HdysiYOpX-7g5KOAOamOI"
 uri = "file://generated-artifacts/clinicflow-styling/clinicflow-complete-styling.zip"
 type = "unspecified"
-title = "Complete ClinicFlow / DigiQ styling export"
-description = "Verified ZIP containing 347 files, including sources, context, indexes and documentation. Existing export; no application code changes."
+title = "Complete ClinicFlow / DigiQ Styling Handoff"
+description = "Upload this ZIP—not the documentation folder. Verified fresh extraction: 353 files; 1,425,276 bytes; SHA-256 49739980766121812fe7ca4acc092f15931422c626e146e05c96d0e6541045ba. Includes 51 first-party CSS files, sanitized context, 15 indexes, manifests and offline overview."
 logical_id = "8f25cf7a-494b-454a-a68d-ac5885515bab"
-content_hash = "sha256:eac0888f2e40ff7570ce259fd144d76217219b0f9d4c8387b55bbf86ddbbd5c7"
-size = 1387641
-mtime_ms = 1795503848453
-storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/8f25cf7a-494b-454a-a68d-ac5885515bab/3b8a01d9-10bd-4a13-be02-77b97d9b423f"
-storage_version_token = "1795508269881029"
+content_hash = "sha256:49739980766121812fe7ca4acc092f15931422c626e146e05c96d0e6541045ba"
+size = 1425276
+mtime_ms = 1795522126833
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/8f25cf7a-494b-454a-a68d-ac5885515bab/df773d16-df3f-4645-8d78-2fcb658beaac"
+storage_version_token = "1795522162869594"
 content_type = "application/octet-stream"
 
 [[outputs]]
@@ -638,3 +638,17 @@ mtime_ms = 1795182003927
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/ca4573b0-00c4-4842-bdf2-1a2fd41d3c75/a2ab4e09-c389-4e2c-acff-5656ccbb2035"
 storage_version_token = "1795501564848619"
 content_type = "text/plain"
+
+[[outputs]]
+id = "gbGy0400dZGyCCzDYsMbK"
+uri = "file://generated-artifacts/clinicflow-styling/DELIVERY-VERIFICATION.json"
+type = "unspecified"
+title = "Styling ZIP Verification Report"
+description = "Independent archive hash, size, source freshness, clean-extraction results and content counts for the complete styling ZIP."
+logical_id = "38ac1d6c-632a-4e09-a790-9b321f43333c"
+content_hash = "sha256:eb9219af058090ae7ce38129f7a8d9e1126e2c0ce8a5f3ce19fbd403e0dc48cd"
+size = 739
+mtime_ms = 1795522127139
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/38ac1d6c-632a-4e09-a790-9b321f43333c/a5e5cbf0-a72b-4967-b71f-1496e1091cc1"
+storage_version_token = "1795522164180644"
+content_type = "application/octet-stream"
