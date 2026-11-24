@@ -601,28 +601,28 @@ content_type = "image/png"
 id = "HdysiYOpX-7g5KOAOamOI"
 uri = "file://generated-artifacts/clinicflow-styling/clinicflow-complete-styling.zip"
 type = "unspecified"
-title = "Complete ClinicFlow / DigiQ styling snapshot"
-description = "Path-preserving archive of all 51 first-party stylesheets, sanitized component context, browser/email/print sections, searchable control/state indexes, manifest and verification."
+title = "Complete styling export — ZIP download"
+description = "Current ClinicFlow/DigiQ styling snapshot: all 51 first-party stylesheets, component presentation context, indexes and reviewer instructions. Download and unzip, then open INDEX.html."
 logical_id = "8f25cf7a-494b-454a-a68d-ac5885515bab"
-content_hash = "sha256:810ef1852ce70c52f330258f1dda23b6eabfcf3100c6ae32d736acb569bea12d"
-size = 1380368
-mtime_ms = 1795182005119
-storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/8f25cf7a-494b-454a-a68d-ac5885515bab/82dc5582-b0a5-4cb0-939e-e0677c8c18a0"
-storage_version_token = "1795501561817341"
+content_hash = "sha256:eac0888f2e40ff7570ce259fd144d76217219b0f9d4c8387b55bbf86ddbbd5c7"
+size = 1387641
+mtime_ms = 1795503848453
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/8f25cf7a-494b-454a-a68d-ac5885515bab/120dbb89-3406-4ccf-986d-e7a0bbfb9768"
+storage_version_token = "1795503858820009"
 content_type = "application/octet-stream"
 
 [[outputs]]
 id = "V0XllmvGgXHgR6O64ruYw"
 uri = "file://generated-artifacts/clinicflow-styling/snapshot/INDEX.html"
 type = "html"
-title = "Readable styling index and reviewer handoff"
-description = "Offline overview of the full snapshot, state coverage and gaps, cascade notes and external-review instructions. No app styling or behavior changed."
+title = "Styling export — readable overview"
+description = "Offline overview and reviewer handoff. The ZIP contains the complete source export."
 logical_id = "53e5edfc-3bdb-480f-a2fe-a55b1c1010dc"
-content_hash = "sha256:0bd037134f8350c9ac1951da088c2078eb36e396e63c1c83cd8d9373996ab1de"
-size = 65030
-mtime_ms = 1795182004579
-storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/53e5edfc-3bdb-480f-a2fe-a55b1c1010dc/3969eea9-a44f-4c29-9423-4858451302d1"
-storage_version_token = "1795501563388633"
+content_hash = "sha256:54e8a4897158d0856f468c14c8568c1d07a6b7f34fc881b7b7eb83fdc09e8184"
+size = 65002
+mtime_ms = 1795503845729
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/53e5edfc-3bdb-480f-a2fe-a55b1c1010dc/573ca4a8-3a11-4278-8a35-fd6ad0b22f51"
+storage_version_token = "1795503860237741"
 content_type = "text/html"
 
 [[outputs]]
