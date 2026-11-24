@@ -596,3 +596,45 @@ mtime_ms = 1795186726382
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/a4c4f7e0-3521-4f21-82c6-b7e5ef030737/4f987751-b3b7-4340-abef-0a2e44ca2def"
 storage_version_token = "1795187081966509"
 content_type = "image/png"
+
+[[outputs]]
+id = "HdysiYOpX-7g5KOAOamOI"
+uri = "file://generated-artifacts/clinicflow-styling/clinicflow-complete-styling.zip"
+type = "unspecified"
+title = "Complete ClinicFlow / DigiQ styling snapshot"
+description = "Path-preserving archive of all 51 first-party stylesheets, sanitized component context, browser/email/print sections, searchable control/state indexes, manifest and verification."
+logical_id = "8f25cf7a-494b-454a-a68d-ac5885515bab"
+content_hash = "sha256:810ef1852ce70c52f330258f1dda23b6eabfcf3100c6ae32d736acb569bea12d"
+size = 1380368
+mtime_ms = 1795182005119
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/8f25cf7a-494b-454a-a68d-ac5885515bab/82dc5582-b0a5-4cb0-939e-e0677c8c18a0"
+storage_version_token = "1795501561817341"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "V0XllmvGgXHgR6O64ruYw"
+uri = "file://generated-artifacts/clinicflow-styling/snapshot/INDEX.html"
+type = "html"
+title = "Readable styling index and reviewer handoff"
+description = "Offline overview of the full snapshot, state coverage and gaps, cascade notes and external-review instructions. No app styling or behavior changed."
+logical_id = "53e5edfc-3bdb-480f-a2fe-a55b1c1010dc"
+content_hash = "sha256:0bd037134f8350c9ac1951da088c2078eb36e396e63c1c83cd8d9373996ab1de"
+size = 65030
+mtime_ms = 1795182004579
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/53e5edfc-3bdb-480f-a2fe-a55b1c1010dc/3969eea9-a44f-4c29-9423-4858451302d1"
+storage_version_token = "1795501563388633"
+content_type = "text/html"
+
+[[outputs]]
+id = "Qej5KjNre5TQaeKIQqX8G"
+uri = "file://generated-artifacts/clinicflow-styling/snapshot/reference/COMBINED-VERBATIM-NOT-RUNTIME.css.txt"
+type = "text"
+title = "Combined verbatim CSS reference — not runtime order"
+description = "All first-party stylesheet files with original source boundaries and hashes. Reference only: do not use it as a replacement stylesheet or treat its alphabetical order as the runtime cascade."
+logical_id = "ca4573b0-00c4-4842-bdf2-1a2fd41d3c75"
+content_hash = "sha256:22ef3c55dce45e5da2a5f943bfaa41600254b20e9308870dcd5a8eaaf1812341"
+size = 420646
+mtime_ms = 1795182003927
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/ca4573b0-00c4-4842-bdf2-1a2fd41d3c75/a2ab4e09-c389-4e2c-acff-5656ccbb2035"
+storage_version_token = "1795501564848619"
+content_type = "text/plain"
