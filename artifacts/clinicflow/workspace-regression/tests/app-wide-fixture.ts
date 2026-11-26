@@ -69,6 +69,8 @@ export async function appWideFixture(page: Page, role: string) {
     else if(p==="/schedules/day-context")json={items:[],days:Array.from({length:7},(_,dayOfWeek)=>({dayOfWeek,following:false,custom:false,snapshot:`fictional-${dayOfWeek}`}))};
     else if(p==="/geography")json=list([]);
     else if(p.startsWith("/geography/"))json=list([]);
+    else if(p==="/queue-sessions")json=list([]);
+    else if(/^\/(doctors|patients|users)\/[^/]+\/profile-fields$/.test(p))json={fields:[]};
     else if(rows[p.slice(1)])json=list(rows[p.slice(1)]);
     else {missing.push(p);return route.fulfill({status:501,json:{error:`Missing fictional contract for ${p}`}});}
     await route.fulfill({json});

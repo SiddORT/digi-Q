@@ -381,7 +381,7 @@ export function ScannerCore({ initialPayload, onBusyChange }: { initialPayload: 
       ) : mode === "camera" ? (
         <div className="qr-camera">
           <video ref={videoRef} playsInline aria-label="Camera preview for scanning the appointment QR code" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-          <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: "60%", height: "60%", border: "2px solid rgba(255,255,255,0.5)", borderRadius: "16px" }} />
+          <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: "60%", height: "60%", border: "2px solid color-mix(in srgb, #FFFFFF 50%, transparent)", borderRadius: "var(--radius-dialog)" }} />
         </div>
       ) : (
         <label className="qr-upload" aria-busy={uploading}>

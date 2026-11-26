@@ -34,7 +34,7 @@ const TooltipContent = React.forwardRef<
       sideOffset={sideOffset}
       collisionPadding={8}
       className={cn(
-        'dq-tooltip z-50 rounded-md bg-primary px-3 py-1.5 text-xs text-primary-foreground',
+        'dq-tooltip z-50 rounded-[var(--radius-badge)] bg-[var(--overlay-bg)] px-3 py-1.5 text-xs text-[color:var(--overlay-ink)] shadow-[var(--overlay-shadow)]',
         className,
       )}
       {...props}

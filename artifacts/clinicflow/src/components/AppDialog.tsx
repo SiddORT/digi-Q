@@ -127,7 +127,7 @@ export function AppDialog({
       <DialogContent
         aria-label={title}
         aria-labelledby={undefined}
-        className={`app-dialog${icon?" app-dialog-has-icon":""} ${variant==="drawer"?"app-dialog-drawer":size==="medium"?"app-dialog-wide app-dialog-medium sm:max-w-[820px]":size==="wide"?"app-dialog-wide sm:max-w-5xl":"sm:max-w-2xl"} bg-white border border-border shadow-xl`}
+        className={`app-dialog${icon?" app-dialog-has-icon":""} ${variant==="drawer"?"app-dialog-drawer":size==="medium"?"app-dialog-wide app-dialog-medium":size==="wide"?"app-dialog-wide":"app-dialog-default"}`}
         {...(!description ? { "aria-describedby": undefined } : {})}
         aria-busy={busy || undefined}
         onOpenAutoFocus={() => {
@@ -158,7 +158,7 @@ export function AppDialog({
           else requestClose();
         }}
       >
-        <DialogHeader className="app-dialog-header bg-slate-50/50 space-y-0" inert={confirming ? true : undefined}>
+        <DialogHeader className="app-dialog-header bg-[var(--dq-surface)] space-y-0" inert={confirming ? true : undefined}>
           {icon&&<span className="app-dialog-icon" aria-hidden="true">{icon}</span>}
           <DialogTitle className="app-dialog-title text-foreground">{title}</DialogTitle>
           {description && (
@@ -185,7 +185,7 @@ export function AppDialog({
 
         {/* Single internal scroll area for the content. Kept mounted during
             discard confirmation so form values are preserved. */}
-        <div className="app-dialog-body bg-white" aria-hidden={confirming || undefined} inert={confirming ? true : undefined}>
+        <div className="app-dialog-body bg-[var(--dq-surface)]" aria-hidden={confirming || undefined} inert={confirming ? true : undefined}>
           <AppDialogActionsContext.Provider value={actionsHost}><AppDialogDiscardContext.Provider value={requestTransition}><AppDialogCloseContext.Provider value={requestClose}>{children}</AppDialogCloseContext.Provider></AppDialogDiscardContext.Provider></AppDialogActionsContext.Provider>
         </div>
         <div ref={setActionsHost} className="app-dialog-actions-host" inert={confirming ? true : undefined} aria-hidden={confirming || undefined}/>

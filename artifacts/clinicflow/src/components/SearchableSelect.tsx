@@ -130,7 +130,7 @@ export function SearchableSelect({
         <div
           className={cn(
             "searchable-select-control relative flex min-w-0 max-w-full min-h-[var(--control-md)] w-full items-center justify-between rounded-lg border border-border bg-white px-3 py-2 text-sm shadow-sm transition-all focus-within:border-primary focus-within:ring-primary/15",
-            disabled && "opacity-50 cursor-not-allowed bg-slate-50",
+            disabled && "cursor-not-allowed bg-[var(--dq-disabled-bg)] text-[color:var(--text-disabled)] border-[color:var(--dq-line)]",
             error && "border-destructive focus-within:border-destructive focus-within:ring-destructive/15"
           )}
         >
@@ -170,7 +170,7 @@ export function SearchableSelect({
             {clearable && value && !disabled && (
               <button
                 type="button"
-                className="searchable-select-clear flex h-6 w-6 items-center justify-center rounded-md hover:bg-slate-100 text-muted-foreground hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors border-none p-0"
+                className="searchable-select-clear flex h-6 w-6 items-center justify-center rounded-md hover:bg-[var(--surface-hover)] text-muted-foreground hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors border-none p-0"
                 style={{ minHeight: "auto" }} // Override global buttons
                 onClick={(e) => {
                   e.preventDefault();
@@ -185,7 +185,7 @@ export function SearchableSelect({
               {loading && !open ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
-                <ChevronsUpDown className="h-3.5 w-3.5 opacity-50" />
+                <ChevronsUpDown className="h-3.5 w-3.5 text-[color:var(--text-muted)]" />
               )}
             </div>
           </div>
@@ -194,7 +194,7 @@ export function SearchableSelect({
         <PopoverContent 
           id={popupId}
           aria-label={label || placeholder}
-          className="searchable-select-popup p-0 bg-white border border-border shadow-lg rounded-lg z-[100] overflow-hidden"
+          className="searchable-select-popup p-0 bg-[var(--dq-surface)] border border-border shadow-[var(--shadow-dropdown)] rounded-lg z-[100] overflow-hidden"
           align="start"
           style={{ width: "var(--radix-popover-trigger-width)" }}
         >

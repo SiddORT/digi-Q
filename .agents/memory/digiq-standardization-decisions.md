@@ -3,7 +3,21 @@ name: DigiQ standardization decisions
 description: User-confirmed specification source, display-format ownership, and warning presentation.
 ---
 
-Treat the DigiQ standardization prompt itself as the user's approved design specification. List conflicts for the user to decide rather than silently resolving them against older specifications.
+The Unified UI/UX Design Specification v2.0 and Comprehensive Addendum v2.1
+are the current visual authority throughout the existing DigiQ web application.
+The specialised v2.1 rules take precedence, then v2.0, then supporting boards.
+They supersede the older enterprise palette and scoped Clinic Group visual tokens
+described historically below, but do not authorize workflow or data changes.
+
+**Why:** The user explicitly assigned application-wide visual standardization
+against these two written documents, not a rebuild or separate design-system artifact.
+
+**How to apply:** Use the existing shared style owners and the central design
+addendum/mapping. Minor fit, contrast, balance and missing-style corrections may
+be documented with exact values and rationale before applying them; ask about
+major brand/layout conflicts or new functionality. Preserve full approved logos,
+solid action buttons and the separate email/print appearance. Earlier requirements
+below remain applicable only where they do not conflict with this newer authority.
 
 The newer Add Clinic Group screenshot approval authorizes the existing resource
 editor refinement plus a separately reported application-wide assessment, not a

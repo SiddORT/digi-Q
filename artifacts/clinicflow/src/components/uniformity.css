@@ -12,8 +12,8 @@
 .workspace .list-header .workspace-search input{min-height:var(--lh-h);height:var(--lh-h);margin:0}
 .workspace .list-header .lh-actions{order:2;display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-2);margin-left:auto;flex:0 1 auto;min-width:0}
 .workspace .list-header .lh-actions :is(.button,a.button,button.button){min-height:var(--lh-h);padding:0 16px;font-size:var(--type-body);font-weight:600;gap:8px;border-radius:var(--radius-control);line-height:1.2}
-.workspace .list-header .lh-actions .button:not(.secondary):not(.light){background:var(--dq-blue);border-color:var(--dq-blue);color:#fff}
-.workspace .list-header .lh-actions .button.secondary{background:var(--dq-surface);color:var(--dq-blue);border:1px solid #9fbbe2}
+.workspace .list-header .lh-actions .button:not(.secondary):not(.light){background:var(--dq-blue);border-color:var(--dq-blue);color:#FFFFFF}
+.workspace .list-header .lh-actions .button.secondary{background:var(--dq-surface);color:var(--dq-blue);border:1px solid var(--dq-primary-light)}
 .workspace .list-header .lh-actions .button.secondary:hover{background:var(--surface-hover);border-color:var(--dq-blue)}
 .workspace .list-header .lh-actions>button:not(.button){min-height:var(--lh-h)}
 .workspace .list-header .lh-actions .export-inline{flex-wrap:wrap}
@@ -27,7 +27,7 @@
 .workspace .list-header .lh-sub :is(.filter-toggle,.filter-clear){min-height:var(--control-sm)}
 .workspace .list-header .lh-page-title{order:0;flex:0 0 auto;min-width:0;max-width:100%;display:flex;flex-direction:column;justify-content:center}
 .workspace .list-header .lh-page-title h1{margin:0;font-size:var(--type-page);line-height:1.2;white-space:nowrap}
-.workspace .list-header .lh-page-title .eyebrow{margin:0 0 4px;font-size:var(--type-caption);letter-spacing:1px;color:#4f6b94}
+.workspace .list-header .lh-page-title .eyebrow{margin:0 0 4px;font-size:var(--type-caption);letter-spacing:1px;color:var(--text-muted)}
 .workspace .list-header .lh-top{flex-wrap:nowrap}
 .workspace .list-header .lh-top .lh-search{flex:1 1 220px;min-width:220px}
 .workspace .list-header .lh-top .lh-search>.workspace-search{flex:1 1 220px;min-width:200px}
@@ -54,10 +54,10 @@
 
 /* ---------- Appointment details drawer ---------- */
 .appt-detail{display:grid;gap:var(--space-4);min-width:0;isolation:isolate}
-.appt-detail-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-3);align-items:center;padding:var(--space-3) var(--space-4);border:1px solid hsl(var(--border));border-radius:var(--radius-card);background:#f6f9fe}
+.appt-detail-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-3);align-items:center;padding:var(--space-3) var(--space-4);border:1px solid hsl(var(--border));border-radius:var(--radius-card);background:var(--surface-hover)}
 .appt-detail-summary h3{font-family:var(--font-heading);font-size:var(--type-card);margin:0 0 4px;overflow-wrap:anywhere}
 .appt-detail-status{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);font-size:var(--type-label);color:var(--soft)}
-.appt-detail-token{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:84px;padding:8px 12px;border-radius:var(--radius-control);background:var(--dq-surface);border:1px solid #cddcf1}
+.appt-detail-token{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:84px;padding:8px 12px;border-radius:var(--radius-control);background:var(--dq-surface);border:1px solid var(--dq-primary-light)}
 .appt-detail-token small{font-size:var(--type-caption);letter-spacing:.08em;}
 .appt-detail-token strong{font-family:var(--font-heading);font-size:var(--type-page);line-height:1.15;color:var(--dq-blue);overflow-wrap:anywhere}
 .appt-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3) var(--space-4);margin:0}
@@ -67,13 +67,13 @@
 .appt-detail-grid dd small{margin-top:4px}
 .appt-detail-grid .span-2{grid-column:1/-1}
 .appt-detail-ref{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
-.appt-detail-ref code{font-family:var(--font-mono);font-size:var(--type-label);overflow-wrap:anywhere;background:#f1f5fb;border-radius:var(--radius-badge);padding:0 8px}
+.appt-detail-ref code{font-family:var(--font-mono);font-size:var(--type-label);overflow-wrap:anywhere;background:var(--surface-selected);border-radius:var(--radius-badge);padding:0 8px}
 .appt-detail-ref button{min-height:28px;padding:4px 12px;font-size:var(--type-caption)}
 .appt-detail-block{border-top:1px solid hsl(var(--border));padding-top:var(--space-3);min-width:0}
 .appt-detail-block>h4{font-family:var(--font-body);font-size:var(--type-label);color:var(--ink);margin-bottom:var(--space-2)}
 .appt-detail-notes{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:var(--type-body)}
 .appt-detail-empty{color:var(--soft);font-style:italic}
-.appt-detail-history{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid #d6e3f5;display:grid;gap:var(--space-2)}
+.appt-detail-history{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--dq-line);display:grid;gap:var(--space-2)}
 .appt-detail-history li{position:relative;font-size:var(--type-label)}
 .appt-detail-history li::before{content:"";position:absolute;left:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--dq-surface);border:2px solid var(--dq-blue)}
 .appt-detail-history p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft)}
@@ -81,15 +81,15 @@
 
 /* ---------- On-screen ticket (export/print HTML is generated separately and unchanged) ---------- */
 @media screen{
-  .appt-ticket .vt{max-width:none;box-shadow:none;border-radius:14px}
+  .appt-ticket .vt{max-width:none;box-shadow:none;border-radius:var(--radius-card)}
   .appt-ticket .vt-head{padding:2px 14px}
   .appt-ticket .vt-head-brand img{width:84px;height:42px}
   .appt-ticket .vt-body{grid-template-columns:auto minmax(0,1fr);gap:10px 16px;padding:12px 14px;align-items:start}
   .appt-ticket .vt-body>.vt-qr{order:-1}
   .appt-ticket .vt-info{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px 16px;min-width:0}
   .appt-ticket .vt-main,.appt-ticket .vt-facts{min-width:0}
-  .appt-ticket .vt-qr img{width:140px;height:140px}
-  .appt-ticket .vt-qr small{max-width:140px}
+  .appt-ticket .vt-qr img{width:160px;height:160px}
+  .appt-ticket .vt-qr small{max-width:160px}
   .appt-ticket .vt-number{font-size:2.75rem;margin:2px 0 6px}
   .appt-ticket .vt-visit{margin:0 0 8px}
   .appt-ticket .vt-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:9px 14px}
@@ -105,7 +105,7 @@
 @media screen and (max-width:400px){.appt-ticket .vt-body{grid-template-columns:1fr}.appt-ticket .vt-qr{align-items:flex-start}}
 .appt-ticket{display:grid;gap:var(--space-2);min-width:0}
 .appt-ticket p{margin:0}
-.appt-ticket-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);font-size:13px;line-height:1.45}
+.appt-ticket-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-2);font-size:var(--type-label);line-height:1.45}
 .appt-ticket-info>*{margin:0;min-width:0;overflow-wrap:anywhere}
 .appt-ticket-info .notice{margin:0;padding:8px 10px}
 .appt-ticket-info .span-2{grid-column:1/-1}
@@ -136,7 +136,7 @@
 /* ---------- Audit drawer: structured facts + wrapped technical payload ---------- */
 .audit-technical{border-top:1px solid hsl(var(--border));padding-top:var(--space-3)}
 .audit-technical summary{cursor:pointer;font-weight:600;font-size:var(--type-label)}
-.audit-technical pre{margin:var(--space-2) 0 0;padding:var(--space-3);background:#f4f7fc;border:1px solid hsl(var(--border));border-radius:var(--radius-control);font-size:var(--type-caption);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.audit-technical pre{margin:var(--space-2) 0 0;padding:var(--space-3);background:var(--surface-hover);border:1px solid hsl(var(--border));border-radius:var(--radius-control);font-size:var(--type-caption);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 
 /* ---------- QR cards: full URL always wraps, actions aligned ---------- */
 .workspace .qr-card>a:not(.button){font-size:var(--type-caption);overflow-wrap:anywhere;word-break:break-all}
@@ -172,16 +172,16 @@
 .workspace .form-grid :is(input:not([type=checkbox]):not([type=radio]),select,textarea){width:100%;min-height:var(--field-height)}
 .workspace .panel.padded>label,.workspace .panel.padded>form:not(.form-grid)>label,.workspace .int-field{max-width:560px}
 .workspace .panel.padded>label :is(input,select,textarea){width:100%}
-.workspace .editor-section{grid-column:1/-1;margin:var(--space-2) 0 0;padding:var(--space-2) 0 0;border-top:1px solid hsl(var(--border));font-family:var(--font-body);font-size:var(--type-caption);font-weight:700;letter-spacing:.06em;color:#4f6b94}
+.workspace .editor-section{grid-column:1/-1;margin:var(--space-2) 0 0;padding:var(--space-2) 0 0;border-top:1px solid hsl(var(--border));font-family:var(--font-body);font-size:var(--type-caption);font-weight:700;letter-spacing:.06em;color:var(--text-muted)}
 .workspace .form-grid>.editor-section:first-of-type{border-top:0;padding-top:0;margin-top:0}
 @media (max-width:640px){.workspace .form-grid{grid-template-columns:1fr}}
 
 /* Action groups: secondary = outlined, primary = filled, same height; footers right-aligned. */
 .workspace :is(.et-actions,.row-actions,.demo-link-actions,.guest-request-actions,.int-status-row,.inline-form){display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
 .workspace :is(.et-actions,.demo-link-actions,.guest-request-actions,.int-status-row) :is(.button,button){min-height:var(--control-md)}
-.workspace .button.secondary{background:var(--dq-surface);color:var(--dq-blue);border:1px solid #9fbbe2}
+.workspace .button.secondary{background:var(--dq-surface);color:var(--dq-blue);border:1px solid var(--dq-primary-light)}
 .workspace .button.secondary:hover{background:var(--surface-hover);border-color:var(--dq-blue)}
-.workspace .button.secondary.danger{color:var(--danger,#b3261e);border-color:#e3b3ae}
+.workspace .button.secondary.danger{color:var(--danger);border-color:var(--feedback-error-border)}
 .workspace .form-footer{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 @media (max-width:640px){.workspace .form-footer>:is(.button,button){flex:1 1 auto;min-height:44px}}
 
@@ -226,9 +226,6 @@
    Fonts are unchanged and nothing is hidden. The body still scrolls (overflow-y:auto) on small screens.
    Download and print use ticketHtml, so they are unaffected. */
 @media screen and (min-width:640px){
-  .app-dialog:has(.appt-ticket){max-width:min(920px,calc(100vw - 2rem));max-height:calc(100dvh - 24px)}
-  .app-dialog:has(.appt-ticket) .app-dialog-header{padding-top:.7rem;padding-bottom:.6rem}
-  .app-dialog:has(.appt-ticket) .app-dialog-body{padding-top:.75rem}
   .app-dialog:has(.appt-ticket) .app-dialog-body>:last-child{margin-bottom:.75rem}
   .app-dialog .appt-ticket .vt-body{grid-template-columns:auto minmax(0,1fr);gap:8px 18px;padding:10px 16px}
   .app-dialog .appt-ticket .vt-info{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px 18px}
@@ -282,14 +279,14 @@
 .row-menu-trigger{display:inline-flex;align-items:center;gap:4px;font-weight:600}
 .row-ticket{width:32px;padding:4px!important}
 /* Portal menu escapes table clipping. */
-.row-menu-portal{z-index:200;min-width:190px;display:flex;flex-direction:column;background:var(--dq-surface);border:1px solid var(--color-border);border-radius:12px;box-shadow:var(--shadow-dropdown);padding:4px}
-.row-menu-portal :is(button,a){display:flex;align-items:center;border:0;justify-content:flex-start;font-size:var(--type-label);border-radius:8px;text-align:left;background:transparent}
+.row-menu-portal{z-index:200;min-width:190px;display:flex;flex-direction:column;background:var(--dq-surface);border:1px solid var(--color-border);border-radius:var(--radius-card);box-shadow:var(--shadow-dropdown);padding:4px}
+.row-menu-portal :is(button,a){display:flex;align-items:center;border:0;justify-content:flex-start;font-size:var(--type-label);border-radius:var(--radius-control);text-align:left;background:transparent}
 .row-menu-portal :is(button,a):hover:not(:disabled){background:var(--surface-hover)}
-.row-menu-portal button.danger{color:#a2402f}
-.row-menu-portal button.danger:hover:not(:disabled){background:#fbf0ed}
+.row-menu-portal button.danger{color:var(--danger)}
+.row-menu-portal button.danger:hover:not(:disabled){background:var(--feedback-error-bg)}
 .row-menu-sep{border:0;border-top:1px solid var(--color-border);margin:4px 0}
 /* Expanded row details align to the table grid rather than floating. */
-.workspace .table-scroll tr.row-expansion>td,.workspace .table-scroll .col-expansion{white-space:normal;padding:8px 12px 12px;background:#f8fafd}
+.workspace .table-scroll tr.row-expansion>td,.workspace .table-scroll .col-expansion{white-space:normal;padding:8px 12px 12px;background:var(--surface-hover)}
 /* Appointment expansion owns its ending, not the active tab. Outrank the
    legacy desktop cell padding, phone stacking and last-row border reset;
    leave top/inline padding and collapsed rows untouched. */
@@ -311,7 +308,7 @@
 /* Ticket hierarchy */
 .appt-ticket-confirmation{display:flex;flex-direction:column;gap:4px;margin:0 0 12px}
 .appt-ticket-confirmation strong{font-size:var(--type-body-lg);font-weight:700;color:var(--ink)}
-.appt-ticket-delivery{margin:0;padding:8px 12px;border:1px solid #f2ebd4;background:#fcf7e9;color:#7a6526;border-radius:var(--radius-control);font-size:var(--type-caption)}
+.appt-ticket-delivery{margin:0;padding:8px 12px;border:1px solid var(--feedback-warning-border);background:var(--feedback-warning-bg);color:var(--feedback-warning-fg);border-radius:var(--radius-control);font-size:var(--type-caption)}
 .appt-ticket-live{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
 .appt-ticket-guidance{margin-top:8px;padding-top:8px;border-top:1px solid var(--color-border);color:var(--soft);font-size:var(--type-caption)}
 .appt-ticket-guidance p{margin:0 0 4px;color:var(--soft)}
@@ -378,11 +375,11 @@
 /* ---------- Compact action refinement (approved) ----------
    Details / Edit / More / Download / Print are icon buttons with hover+focus tooltips (HelpTip portal).
    Clinical Check In / Check Out keep icon + text. Expansion chevrons sit at the start of the row. */
-.icon-action{display:inline-flex;align-items:center;justify-content:center;width:32px;min-width:32px;height:32px;min-height:32px;padding:0;border-radius:var(--radius-control);border:1px solid #c9d8ee;background:var(--dq-surface);color:var(--dq-blue);cursor:pointer;flex:0 0 auto;transition:background-color .12s,border-color .12s}
+.icon-action{display:inline-flex;align-items:center;justify-content:center;width:32px;min-width:32px;height:32px;min-height:32px;padding:0;border-radius:var(--radius-control);border:1px solid var(--dq-primary-light);background:var(--dq-surface);color:var(--dq-blue);cursor:pointer;flex:0 0 auto;transition:background-color .12s,border-color .12s}
 .icon-action:hover:not(:disabled){background:var(--surface-hover);border-color:var(--dq-blue)}
 .icon-action:focus-visible{outline:2px solid var(--dq-blue);outline-offset:2px}
-.icon-action:disabled{opacity:.5;cursor:not-allowed}
-.icon-action.danger{color:#a2402f;border-color:#e3b3ae}
+.icon-action:disabled{color:var(--text-disabled);cursor:not-allowed}
+.icon-action.danger{color:var(--danger);border-color:var(--feedback-error-border)}
 .workspace .row-actions>.helptip>.icon-action,.workspace .row-actions .row-menu-trigger.icon-action{height:32px;min-height:32px;width:32px;padding:0}
 .workspace .row-actions>.helptip{display:inline-flex;flex:0 0 auto}
 .row-menu-trigger.icon-action span{display:none}
@@ -438,7 +435,7 @@
 .appt-detail-ticket .appt-ticket{margin-top:4px}
 .appt-detail-ticket{scroll-margin-top:12px}
 .appt-detail-skeleton{display:grid;gap:8px}
-.appt-detail-skeleton span{display:block;height:56px;border-radius:var(--radius-card);background:linear-gradient(90deg,#eef3fa,#f7f9fd,#eef3fa);background-size:200% 100%;animation:apptSkel 1.2s linear infinite}
+.appt-detail-skeleton span{display:block;height:56px;border-radius:var(--radius-card);background:linear-gradient(90deg,var(--surface-selected),var(--surface-hover),var(--surface-selected));background-size:200% 100%;animation:apptSkel 1.2s linear infinite}
 .appt-detail-skeleton span:nth-child(2){height:120px}
 @keyframes apptSkel{to{background-position:-200% 0}}
 @media (max-width:640px){
@@ -446,9 +443,9 @@
   .row-lead>.row-expand-toggle{width:44px;min-width:44px;height:44px;min-height:44px}
 }
 /* Compact row menus and navigation (approved density pass). */
-.row-menu-portal{min-width:170px;padding:4px;border-radius:12px}
+.row-menu-portal{min-width:170px;padding:4px;border-radius:var(--radius-card)}
 .row-menu-portal :is(button,a){min-height:32px;padding:8px 12px}
-@media (min-width:901px){.workspace .wnav-link{min-height:32px;padding-block:8px}.workspace .sidebar .help-card{padding:12px 12px;font-size:var(--type-caption)}.workspace .sidebar .help-card p{margin:4px 0 0}}
+@media (min-width:901px){.workspace .sidebar .help-card{padding:12px 12px;font-size:var(--type-caption)}.workspace .sidebar .help-card p{margin:4px 0 0}}
 /* Reference row: full width so Copy and Ticket & QR stay inline; only the code wraps. */
 .appt-detail-grid>div:has(.appt-detail-ref){grid-column:1/-1}
 .appt-detail-ref{flex-wrap:nowrap}
@@ -506,8 +503,8 @@
   .workspace .table-scroll.appt-table td:not(.col-actions){overflow:hidden;text-overflow:ellipsis}
 }
 /* Section D: compact, distinct Check In / Check Out icons inside Actions (shared IconAction tooltip + accessible name). */
-.workspace .table-scroll.appt-table td.col-actions .row-actions .icon-action.row-primary{min-width:32px;min-height:32px;border-radius:8px}
-.workspace .table-scroll.appt-table td.col-actions .row-actions .icon-action.row-primary-in{background:var(--teal);color:#fff;border-color:var(--teal)}
+.workspace .table-scroll.appt-table td.col-actions .row-actions .icon-action.row-primary{min-width:32px;min-height:32px;border-radius:var(--radius-control)}
+.workspace .table-scroll.appt-table td.col-actions .row-actions .icon-action.row-primary-in{background:var(--teal);color:#FFFFFF;border-color:var(--teal)}
 .workspace .table-scroll.appt-table td.col-actions .row-actions .icon-action.row-primary-out{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
 @media (pointer:coarse){.workspace .table-scroll.appt-table td.col-actions .row-actions .icon-action{min-width:40px;min-height:40px}}
 
@@ -519,7 +516,7 @@
 .address-pin-state { grid-column: 1 / -1; }
 .pin-localities { display: grid; gap: .35rem; margin-top: .35rem; }
 .pin-locality-list { display: flex; flex-wrap: wrap; gap: .35rem; }
-.pin-locality { min-height: 32px; padding: .25rem .6rem; border-radius: 999px; border: 1px solid hsl(var(--border)); background: hsl(var(--card)); font-size: var(--type-caption); cursor: pointer; }
+.pin-locality { min-height: 32px; padding: .25rem .6rem; border-radius:var(--radius-pill); border: 1px solid hsl(var(--border)); background: hsl(var(--card)); font-size: var(--type-caption); cursor: pointer; }
 .pin-locality span { color: hsl(var(--muted-foreground)); }
 .pin-locality:hover, .pin-locality:focus-visible { border-color: hsl(var(--primary)); }
 .pin-attribution { font-size: var(--type-caption); }
@@ -528,7 +525,7 @@
 .readiness { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
 /* Section E shared booking progression (ol/li). */
 ol.booking-steps { list-style: none; margin-left: 0; padding-left: 0; flex-wrap: wrap; }
-.booking-steps > li { display: flex; align-items: center; gap: 8px; font-size: var(--type-caption); color: #a6b09f; }
+.booking-steps > li { display: flex; align-items: center; gap: 8px; font-size: var(--type-caption); color: var(--text-muted); }
 
 /* Users: role sub-tabs share the header row with Add Staff; the account-status explanation is contextual help. */
 .staff-title-row{display:flex;align-items:center;gap:var(--space-2);min-width:0;flex-wrap:wrap}
@@ -554,7 +551,7 @@ ol.booking-steps { list-style: none; margin-left: 0; padding-left: 0; flex-wrap:
   .form-actions :is(button,.button){min-height:var(--control-lg)}
 }
 /* Error = red outline + text; selected tabs are owned by tab-presentation.css. */
-[aria-invalid="true"]{border-color:var(--feedback-error-fg,#8f1f18);box-shadow:0 0 0 1px var(--feedback-error-fg,#8f1f18)}
+[aria-invalid="true"]{border-color:var(--feedback-error-fg,var(--feedback-error-icon));box-shadow:0 0 0 1px var(--feedback-error-fg,var(--feedback-error-icon))}
 @media (max-width:767px){
   /* Page-level editors (settings, templates, onboarding, booking): the form's single footer sticks, clear of safe area; focused fields scroll above it. */
   .workspace form>.form-footer.form-actions,.workspace form>.wide.form-footer.form-actions{position:sticky;bottom:0;z-index:5;padding:var(--space-3) 0 max(var(--space-3),env(safe-area-inset-bottom));background:var(--dq-surface);box-shadow:0 -1px 0 hsl(var(--border))}
@@ -591,10 +588,10 @@ ol.booking-steps { list-style: none; margin-left: 0; padding-left: 0; flex-wrap:
 .appt-detail .appt-tab-panel{position:relative;z-index:0}
 @media (min-width:641px){
   /* Override the tablet position:static reset, not just the pinned/actions cells. */
-  .workspace .appt-table>table>thead>tr>th{position:sticky;top:0;z-index:3;background:#f7faff}
+  .workspace .appt-table>table>thead>tr>th{position:sticky;top:0;z-index:3;background:var(--surface-hover)}
   .workspace .appt-table>table>thead>tr>th:is(.col-select,.col-pinned,.col-actions){z-index:4}
 }
-.appt-detail-context{margin:6px 0 0;font-size:var(--type-label);color:var(--soft);overflow-wrap:anywhere}
+.appt-detail-context{margin:8px 0 0;font-size:var(--type-label);color:var(--soft);overflow-wrap:anywhere}
 .appt-detail-status .mono{font-size:var(--type-label)}
 .vt-compact .vt-body{grid-template-columns:minmax(0,1fr)}
 .vt-compact .vt-head{flex-wrap:wrap}

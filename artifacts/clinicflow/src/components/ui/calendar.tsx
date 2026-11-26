@@ -52,12 +52,12 @@ function Calendar({
         ),
         button_previous: cn(
           buttonVariants({ variant: buttonVariant }),
-          'h-[--cell-size] w-[--cell-size] select-none p-0 aria-disabled:opacity-50',
+          'h-[--cell-size] w-[--cell-size] select-none p-0 aria-disabled:text-[var(--text-disabled)]',
           defaultClassNames.button_previous,
         ),
         button_next: cn(
           buttonVariants({ variant: buttonVariant }),
-          'h-[--cell-size] w-[--cell-size] select-none p-0 aria-disabled:opacity-50',
+          'h-[--cell-size] w-[--cell-size] select-none p-0 aria-disabled:text-[var(--text-disabled)]',
           defaultClassNames.button_next,
         ),
         month_caption: cn(
@@ -109,7 +109,7 @@ function Calendar({
         range_middle: cn('rounded-none', defaultClassNames.range_middle),
         range_end: cn('bg-accent rounded-r-md', defaultClassNames.range_end),
         today: cn(
-          'bg-accent text-accent-foreground rounded-md data-[selected=true]:rounded-none',
+          'rounded-[var(--radius-control)] [&_button]:font-normal [&_button]:outline [&_button]:outline-2 [&_button]:-outline-offset-2 [&_button]:outline-[var(--dq-blue)] data-[selected=true]:[&_button]:outline-offset-2',
           defaultClassNames.today,
         ),
         outside: cn(
@@ -117,7 +117,7 @@ function Calendar({
           defaultClassNames.outside,
         ),
         disabled: cn(
-          'text-muted-foreground opacity-50',
+          '[&_button]:bg-[var(--dq-disabled-bg)] [&_button]:text-[var(--text-disabled)]',
           defaultClassNames.disabled,
         ),
         hidden: cn('invisible', defaultClassNames.hidden),

@@ -19,6 +19,8 @@ async function profileFixture(page: Page, role: string, custom = false) {
     else if(p==="/api/clinics/c1")json={id:"c1",name:"Fictional Clinic",timezone:"UTC",active:true};
     else if(p==="/api/staff-verification")json={email:user.email,mobile:user.mobile,emailVerified:true,mobileVerified:false,promptRequired:false};
     else if(p==="/api/doctors/d1"||p==="/api/patients/p1")json=record;
+    else if(p===`/api/users/${user.id}`)json=user; // verification-only mock (task448): admin-role profile reads its own user record, as app-wide-fixture does
+    else if(/^\/api\/(doctors|patients|users)\/[^/]+\/profile-fields$/.test(p))json={fields:[]};
     else if(p==="/api/branches")json={items:[{id:"b1",clinicId:"c1",name:"Fictional Location",clinicName:"Fictional Clinic",status:"active"}],total:1,page:1,pageSize:20};
     else if(p==="/api/clinics")json={items:[{id:"c1",adminId:user.id,name:"Fictional Clinic",status:"active"}],total:1,page:1,pageSize:20};
     else if(p==="/api/workspaces")json={workspaces:[],switchable:false,activeClinicId:null};

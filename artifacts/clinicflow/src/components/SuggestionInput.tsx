@@ -127,7 +127,7 @@ export function SuggestionInput({
                 <button
                   type="button"
                   aria-label={clearLabel}
-                  className="rounded-sm border-0 bg-transparent p-1 text-muted-foreground hover:bg-slate-100 hover:text-foreground"
+                  className="rounded-sm border-0 bg-transparent p-1 text-muted-foreground hover:bg-[var(--surface-hover)] hover:text-foreground"
                   onPointerDown={event => event.preventDefault()}
                   onClick={() => {
                     onChange("");
@@ -173,7 +173,7 @@ export function SuggestionInput({
             aria-selected={option === value}
             id={`${listId}-${index}`}
             key={option}
-            className={cn("flex w-full min-w-0 items-center rounded-md px-3 py-2 text-left text-sm hover:bg-slate-50", index === activeIndex && "bg-slate-50")}
+            className={cn("flex w-full min-w-0 items-center rounded-md px-3 py-2 text-left text-sm hover:bg-[var(--surface-hover)]", index === activeIndex && "bg-[var(--surface-selected)]")}
             onPointerDown={event => event.preventDefault()}
             onMouseEnter={() => setActiveIndex(index)}
             onClick={() => choose(option)}

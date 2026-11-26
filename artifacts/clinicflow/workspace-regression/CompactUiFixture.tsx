@@ -15,6 +15,7 @@ import { RowMenu } from "../src/components/RowMenu";
 import { AppDialog } from "../src/components/AppDialog";
 import { ToastHost } from "../src/components/ToastHost";
 import { toast } from "sonner";
+import { UnifiedStateFixture } from "./UnifiedStateFixture";
 
 const long = "A long fictional label with several words and a verylongunbrokenvaluethatmustwrapwithoutoverlappingadjacentcontrols";
 const navigation=["dashboard","book","appointments","queue","patients","clinic","users","availability","qrs","reports","communication","templates","settings","profile"];
@@ -77,6 +78,7 @@ export function CompactUiFixture(){
           <RowMenu label="Fictional row actions" items={[{key:"edit",label:long,onSelect:()=>setDialog(true)},{key:"disabled",label:"Unavailable",disabled:true},{key:"link",label:"Local destination",href:"#destination"}]}/>
         </div>
         {fields}
+         {new URLSearchParams(window.location.search).has("unified") && <UnifiedStateFixture />}
         <button data-testid="compact-outside" type="button">Outside target</button>
         <div id="destination">Linked destination</div>
         <AppDialog open={dialog} onClose={()=>setDialog(false)} title={drawer?"Compact drawer":"Compact dialog"} variant={drawer?"drawer":"modal"} size="wide" busy={busy}>

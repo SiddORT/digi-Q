@@ -1,7 +1,7 @@
 /* Doctor editor only. Scoped to .doctor-editor; inherits existing neutral surfaces, blue primary and Inter. */
 .doctor-editor{min-width:0;max-width:100%;container-type:inline-size}
 .doctor-editor .staff-editor{display:grid;gap:12px;min-width:0}
-.doctor-editor .form-section{padding:12px 16px 16px;border-radius:12px;min-width:0}
+.doctor-editor .form-section{padding:12px 16px 16px;border-radius:var(--radius-card);min-width:0}
 .doctor-editor .form-section-head{margin-bottom:12px;padding-bottom:8px}
 .doctor-editor .form-section:not(.staff-assignment-row)>.form-section-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:12px 16px}
 .doctor-editor .form-section:not(.staff-assignment-row)>.form-section-grid>:is(.wide,.full,.notice,:has(textarea),:has(.address-fields)){grid-column:1/-1}
@@ -32,7 +32,7 @@
 .doctor-editor .doctor-schedule-context{display:grid;gap:12px;min-width:0}
 .doctor-editor .doctor-schedule-context>.form-grid{margin:0}
 .doctor-editor .staff-editor{margin-top:12px}
-.doctor-editor .doctor-context-value{display:flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid hsl(var(--border));border-radius:8px;background:hsl(var(--muted)/.6);color:hsl(var(--foreground));font-weight:600;line-height:1.4;overflow-wrap:anywhere;cursor:default}
+.doctor-editor .doctor-context-value{display:flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid hsl(var(--border));border-radius:var(--radius-control);background:hsl(var(--muted)/.6);color:hsl(var(--foreground));font-weight:600;line-height:1.4;overflow-wrap:anywhere;cursor:default}
 
 /* No sticky or nested footers inside the editor */
 .doctor-editor .form-section .form-footer,

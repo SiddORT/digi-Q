@@ -1,7 +1,7 @@
 .lh-chips-row--compact{min-width:0;max-width:100%;flex-wrap:nowrap!important}
-.lh-chips-row--compact .filter-chips{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
-.lh-chips-row--compact .filter-chips li{flex:none;max-width:none;white-space:nowrap}
-.lh-chips-row--compact .filter-chips .filter-chip-edit{width:auto;max-width:none;height:auto;min-height:30px;padding:3px 8px;border:0;border-radius:inherit;background:transparent;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
+.lh-chips-row--compact .filter-chips{flex:1;min-width:0;flex-wrap:wrap;gap:8px;overflow:visible;padding-bottom:4px}
+.lh-chips-row--compact .filter-chips li{flex:0 1 auto;min-width:0;max-width:100%;white-space:normal}
+.lh-chips-row--compact .filter-chips .filter-chip-edit{flex:1 1 auto;min-width:0;width:auto;max-width:100%;height:auto;min-height:32px;padding:4px 8px;border:0;border-radius:inherit;background:transparent;color:inherit;font:inherit;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
 .lh-chips-row--compact .filter-chip-edit:focus-visible{outline:2px solid hsl(var(--primary));outline-offset:-2px}
 .lh-chips-row--compact .lh-clear-all{flex:none}
 /* One header composition for all consumers, inside and outside the workspace.
@@ -29,7 +29,7 @@
 .workspace .list-header.list-header--compact :is(.lh-table-tools,.lh-actions) :is(button.button,a.button){min-height:var(--lh-h);height:auto;padding:8px 12px;width:auto;white-space:normal;overflow-wrap:anywhere}
 .list-header.list-header--compact .listing-icon-trigger,
 .workspace .list-header.list-header--compact .listing-icon-trigger{position:relative;display:inline-flex;align-items:center;justify-content:center;width:var(--lh-h);height:var(--lh-h);min-width:var(--lh-h);min-height:var(--lh-h);padding:0;gap:0;border-radius:var(--radius-control)}
-.list-header.list-header--compact .listing-icon-trigger .filter-count{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;margin:0;padding:0 3px;font-size:10px;line-height:16px;border-radius:8px;background:var(--dq-blue);color:#fff}
+.list-header.list-header--compact .listing-icon-trigger .filter-count{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;margin:0;padding:0 3px;font-size:var(--type-caption);line-height:16px;border-radius:var(--radius-control);background:var(--dq-blue);color:#FFFFFF}
 .list-header.list-header--compact .listing-icon-trigger.has-active{border-color:var(--dq-blue)}
 .list-header.list-header--compact .listing-icon-trigger:focus-visible{outline:2px solid var(--dq-blue);outline-offset:2px}
 .list-header.list-header--compact .lh-sub{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
@@ -44,7 +44,7 @@
 .standard-page-header>div:first-child{min-width:0;flex:1 1 auto}
 .standard-page-header :is(h1,h2,h3){margin:0;overflow-wrap:anywhere}
 .standard-header-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
-.standard-page-header .button{min-height:var(--control-md,38px)}
+.standard-page-header .button{min-height:var(--control-md,40px)}
 .workspace .appointment-display-navigation{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 @media(max-width:767px){
   .list-header.list-header--compact,.workspace .list-header.list-header--compact{--lh-h:44px}

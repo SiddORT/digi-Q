@@ -1,13 +1,13 @@
-.lvc-trigger{display:inline-flex;align-items:center;gap:8px;height:var(--control-sm);padding:0 12px;border:1px solid var(--border-color,hsl(var(--border)));border-radius:8px;background:var(--dq-surface);color:var(--ink);font:inherit;font-size:var(--type-label);font-weight:500;cursor:pointer;white-space:nowrap}
+.lvc-trigger{display:inline-flex;align-items:center;gap:8px;height:var(--control-sm);padding:0 12px;border:1px solid var(--border-color,hsl(var(--border)));border-radius:var(--radius-control);background:var(--dq-surface);color:var(--ink);font:inherit;font-size:var(--type-label);font-weight:500;cursor:pointer;white-space:nowrap}
 .lvc-trigger:hover{background:var(--surface-hover)}
 .lvc-trigger:focus-visible,.lvc-columns button:focus-visible,.lvc-views button:focus-visible{outline:2px solid var(--dq-blue);outline-offset:2px}
 .lvc-columns,.lvc-views{list-style:none;margin:12px 0;padding:0;display:grid;gap:4px}
-.lvc-columns li,.lvc-views li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:var(--control-md);padding:4px 8px;border:1px solid hsl(var(--border));border-radius:8px}
+.lvc-columns li,.lvc-views li{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:var(--control-md);padding:4px 8px;border:1px solid hsl(var(--border));border-radius:var(--radius-control)}
 .lvc-columns label{display:flex;align-items:center;gap:8px;font-size:var(--type-label);margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
 .lvc-row-actions{display:flex;gap:4px}
-.lvc-row-actions button,.lvc-views li>button:last-child{width:32px;height:32px;min-height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid hsl(var(--border));border-radius:8px;background:var(--dq-surface);color:var(--ink)}
+.lvc-row-actions button,.lvc-views li>button:last-child{width:32px;height:32px;min-height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid hsl(var(--border));border-radius:var(--radius-control);background:var(--dq-surface);color:var(--ink)}
 .lvc-row-actions button[aria-pressed="true"]{background:var(--dq-blue);color:var(--dq-surface);border-color:var(--dq-blue)}
-.lvc-row-actions button:disabled{opacity:.4}
+.lvc-row-actions button:disabled{color:var(--text-disabled);}
 .lvc-view-apply{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:0;background:transparent;text-align:left;padding:4px;font:inherit;color:var(--ink);cursor:pointer;min-height:auto}
 .lvc-view-apply small{font-size:var(--type-caption);color:var(--soft)}
 .lvc-save{display:grid;gap:8px;margin-top:16px}
@@ -15,7 +15,7 @@
 .table-scroll th.col-pinned,.table-scroll td.col-pinned{position:sticky;left:0;z-index:2;background:var(--dq-surface);box-shadow:1px 0 0 hsl(var(--border))}
 .table-scroll th.col-actions.sticky,.table-scroll td.col-actions.sticky{position:sticky;right:0;z-index:2;background:var(--dq-surface);box-shadow:-1px 0 0 hsl(var(--border))}
 .table-scroll thead th.col-pinned,.table-scroll thead th.col-actions.sticky{z-index:3}
-.row-expand-toggle{width:32px;height:32px;min-height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid hsl(var(--border));border-radius:6px;background:var(--dq-surface);color:var(--ink);margin-left:4px}
+.row-expand-toggle{width:32px;height:32px;min-height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid hsl(var(--border));border-radius:var(--radius-badge);background:var(--dq-surface);color:var(--ink);margin-left:4px}
 .row-expand-toggle[aria-expanded="true"] svg{transform:rotate(90deg)}
 tr.row-expansion td{background:var(--surface-hover);padding:8px 16px}
 .row-expansion dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 24px;margin:0}
@@ -27,13 +27,13 @@ tr.row-expansion td{background:var(--surface-hover);padding:8px 16px}
 .sidebar-collapsed .wnav-shortcuts h2 span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* Profile menu */
 .profile-menu{position:relative}
-.profile-menu-trigger{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:4px;border-radius:8px;font:inherit;color:inherit;cursor:pointer;min-height:var(--control-md);text-align:left}
+.profile-menu-trigger{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:4px;border-radius:var(--radius-control);font:inherit;color:inherit;cursor:pointer;min-height:var(--control-md);text-align:left}
 .profile-menu-trigger:hover{background:var(--surface-hover)}
 .profile-menu-trigger:focus-visible{outline:2px solid var(--dq-blue);outline-offset:2px}
 .profile-menu-trigger strong,.profile-menu-trigger small{display:block}
-.profile-menu-panel{position:absolute;right:0;top:calc(100% + 4px);z-index:40;min-width:240px;max-width:min(320px,90vw);background:var(--dq-surface);border:1px solid hsl(var(--border));border-radius:12px;box-shadow:0 8px 24px hsl(210 40% 20% / .12);padding:8px;display:grid;gap:4px}
+.profile-menu-panel{position:absolute;right:0;top:calc(100% + 4px);z-index:40;min-width:240px;max-width:min(320px,90vw);background:var(--dq-surface);border:1px solid hsl(var(--border));border-radius:var(--radius-card);box-shadow:0 8px 24px hsl(210 40% 20% / .12);padding:8px;display:grid;gap:4px}
 .profile-menu-panel .pm-head{padding:8px;border-bottom:1px solid hsl(var(--border));margin-bottom:4px;font-size:var(--type-label);overflow-wrap:anywhere}
-.profile-menu-panel a,.profile-menu-panel button{display:flex;align-items:center;gap:8px;width:100%;min-height:var(--control-md);padding:0 8px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:var(--type-label);text-decoration:none;cursor:pointer;justify-content:flex-start}
+.profile-menu-panel a,.profile-menu-panel button{display:flex;align-items:center;gap:8px;width:100%;min-height:var(--control-md);padding:0 8px;border:0;border-radius:var(--radius-control);background:transparent;color:var(--ink);font:inherit;font-size:var(--type-label);text-decoration:none;cursor:pointer;justify-content:flex-start}
 .profile-menu-panel a:hover,.profile-menu-panel button:hover,.profile-menu-panel a:focus-visible,.profile-menu-panel button:focus-visible{background:var(--surface-hover);outline:none}
 @media (max-width:640px){.profile-menu-trigger .pm-name{display:none}}
 

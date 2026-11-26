@@ -52,3 +52,20 @@
 
 .vt-qr-slot{height:auto;min-height:var(--vt-qr-size);border:0}
 .vt-qr-loading{background:var(--vt-soft)}
+
+/* Browser presentation only (Task #448, addendum C-12). Colour/radius/type tokens for the on-screen card.
+   --vt-* values in ticket-model.ts still drive the self-contained export/print document (separate iframe
+   HTML, this stylesheet is not loaded there) and all ticket geometry/QR sizing here is untouched. */
+@media screen {
+  .vt{color:var(--ink);background:var(--dq-surface);border-color:var(--dq-line);border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+  .vt-head{background:var(--dq-section-bg);color:var(--ink);border-bottom-color:var(--dq-line)}
+  .vt-head h2{font-size:var(--type-card);letter-spacing:0}
+  .vt-badge{background:var(--feedback-info-bg);color:var(--feedback-info-fg);border:1px solid var(--feedback-info-border);border-radius:var(--radius-badge);letter-spacing:0;font-weight:600}
+  .vt-number-label,.vt-visit small,.vt-qr small,.vt-dl dt{opacity:1;color:var(--text-muted);letter-spacing:0}
+  .vt-number{color:var(--dq-blue);font-variant-numeric:tabular-nums}
+  .vt-ref{color:var(--soft)}
+  .vt-visit{background:var(--surface-selected);border-color:var(--dq-primary-light);border-radius:var(--radius-control)}
+  .vt-qr img,.vt-qr-slot{background:#FFFFFF;border-color:var(--dq-line);border-radius:var(--radius-control);object-fit:contain}
+  .vt-foot{background:var(--surface-hover);border-top-color:var(--dq-line);color:var(--soft)}
+  .vt-qr-loading{background:var(--dq-line)}
+}

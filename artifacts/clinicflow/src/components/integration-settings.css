@@ -1,9 +1,9 @@
-.int-chooser{display:grid;grid-template-columns:auto minmax(0,14rem);gap:8px 12px;align-items:center;margin:12px 0}.int-chooser small{grid-column:2;opacity:.75}.int-check{display:grid;gap:4px;margin:12px 0}.int-check li[data-status=failed]{color:hsl(var(--destructive,0 70% 45%))}.int-docs{display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.int-keys{columns:2;font-size:.88rem}@media(max-width:767px){.int-keys{columns:1}.int-chooser{grid-template-columns:1fr}.int-chooser small{grid-column:1}}
+.int-chooser{display:grid;grid-template-columns:auto minmax(0,14rem);gap:8px 12px;align-items:center;margin:12px 0}.int-chooser small{grid-column:2;opacity:.75}.int-check{display:grid;gap:4px;margin:12px 0}.int-check li[data-status=failed]{color:hsl(var(--destructive,0 70% 45%))}.int-docs{display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.int-keys{columns:2;font-size:var(--type-body)}@media(max-width:767px){.int-keys{columns:1}.int-chooser{grid-template-columns:1fr}.int-chooser small{grid-column:1}}
 /* Compact header: title left, service/provider controls right; configure/test open as overlays. */
 .int-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
-.int-head-title{flex:1 1 320px;min-width:0}.int-head-title p{margin-top:4px;font-size:.82rem}
+.int-head-title{flex:1 1 320px;min-width:0}.int-head-title p{margin-top:4px;font-size:var(--type-label)}
 .int-settings .int-chooser{display:flex;flex-wrap:wrap;gap:8px;margin:0;align-items:flex-end}
-.int-field{display:grid;gap:4px;min-width:10rem}.int-field label{font-size:.78rem;font-weight:600}
+.int-field{display:grid;gap:4px;min-width:10rem}.int-field label{font-size:var(--type-caption);font-weight:600}
 .int-status{margin-top:12px;display:grid;gap:8px}
 .int-status-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .int-status-row p{display:flex;flex-wrap:wrap;align-items:center;gap:8px}

@@ -120,7 +120,7 @@ export function Pagination({
         <button
           onClick={() => onPageChange(1)}
           disabled={unavailable || !total || currentPage === 1}
-          className="h-8 w-8 p-0 flex items-center justify-center rounded-md border border-border bg-white hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-foreground transition-colors"
+          className="h-8 w-8 p-0 flex items-center justify-center rounded-md border border-border bg-[var(--dq-surface)] hover:bg-[var(--surface-hover)] disabled:bg-[var(--dq-disabled-bg)] disabled:text-[color:var(--text-disabled)] disabled:cursor-not-allowed text-foreground transition-colors"
           aria-label="First page"
           style={{ minHeight: "auto", margin: 0 }}
         >
@@ -129,7 +129,7 @@ export function Pagination({
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={unavailable || !total || currentPage === 1}
-          className="h-8 px-2 flex items-center justify-center gap-1 rounded-md border border-border bg-white hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-foreground transition-colors font-medium"
+          className="h-8 px-2 flex items-center justify-center gap-1 rounded-md border border-border bg-[var(--dq-surface)] hover:bg-[var(--surface-hover)] disabled:bg-[var(--dq-disabled-bg)] disabled:text-[color:var(--text-disabled)] disabled:cursor-not-allowed text-foreground transition-colors font-medium"
           aria-label="Previous page"
           style={{ minHeight: "auto", margin: 0 }}
         >
@@ -153,7 +153,7 @@ export function Pagination({
                   "h-8 min-w-[32px] px-2 rounded-md text-sm font-medium transition-colors border-none",
                   currentPage === p
                     ? "bg-primary text-primary-foreground shadow-sm"
-                    : "bg-transparent text-foreground hover:bg-slate-100"
+                    : "bg-transparent text-foreground hover:bg-[var(--surface-hover)]"
                 )}
                 style={{ minHeight: "auto", margin: 0 }}
               >
@@ -166,7 +166,7 @@ export function Pagination({
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={unavailable || !total || currentPage === totalPages}
-          className="h-8 px-2 flex items-center justify-center gap-1 rounded-md border border-border bg-white hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-foreground transition-colors font-medium"
+          className="h-8 px-2 flex items-center justify-center gap-1 rounded-md border border-border bg-[var(--dq-surface)] hover:bg-[var(--surface-hover)] disabled:bg-[var(--dq-disabled-bg)] disabled:text-[color:var(--text-disabled)] disabled:cursor-not-allowed text-foreground transition-colors font-medium"
           aria-label="Next page"
           style={{ minHeight: "auto", margin: 0 }}
         >
@@ -176,7 +176,7 @@ export function Pagination({
         <button
           onClick={() => onPageChange(totalPages)}
           disabled={unavailable || !total || currentPage === totalPages}
-          className="h-8 w-8 p-0 flex items-center justify-center rounded-md border border-border bg-white hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-foreground transition-colors"
+          className="h-8 w-8 p-0 flex items-center justify-center rounded-md border border-border bg-[var(--dq-surface)] hover:bg-[var(--surface-hover)] disabled:bg-[var(--dq-disabled-bg)] disabled:text-[color:var(--text-disabled)] disabled:cursor-not-allowed text-foreground transition-colors"
           aria-label="Last page"
           style={{ minHeight: "auto", margin: 0 }}
         >

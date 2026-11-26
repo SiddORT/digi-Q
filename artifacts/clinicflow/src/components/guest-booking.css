@@ -1,10 +1,10 @@
 .guest-booking{max-width:800px}
 .guest-booking .guest-intro{margin:4px 0 12px}
-.guest-context{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:12px 12px;margin:0 0 16px;border:1px solid #d7e2f0;border-radius:12px;background:#f7faff;color:#0d2350}
-.guest-context span{color:#526580;overflow-wrap:anywhere}
-.guest-session{display:flex;flex-direction:column;gap:4px;min-width:0;padding:8px 12px;border:1px solid #d7e2f0;border-radius:8px}
+.guest-context{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:12px 12px;margin:0 0 16px;border:1px solid var(--dq-line);border-radius:var(--radius-card);background:var(--surface-hover);color:var(--navy)}
+.guest-context span{color:var(--soft);overflow-wrap:anywhere}
+.guest-session{display:flex;flex-direction:column;gap:4px;min-width:0;padding:8px 12px;border:1px solid var(--dq-line);border-radius:var(--radius-control)}
 .guest-session span{font-weight:600;overflow-wrap:anywhere}
-.guest-session small{font-size:var(--type-caption);color:#526580}
+.guest-session small{font-size:var(--type-caption);color:var(--soft)}
 .guest-booking details>summary{padding:8px 0!important}
 .guest-note{font-size:var(--type-caption);margin:8px 0}
 .guest-next-date{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}

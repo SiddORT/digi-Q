@@ -3,11 +3,11 @@
    Tokens only: spacing 4/8/12/16/24, radii 8/12. */
 
 /* ---- Grouped editor sections (Patients, Profiles, Staff, Clinics, Locations, Schedules…) ---- */
-.editor-container .editor-group{grid-column:1/-1;min-width:0;margin:0;padding:12px 16px 16px;border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card))}
+.editor-container .editor-group{grid-column:1/-1;min-width:0;margin:0;padding:12px 16px 16px;border:1px solid hsl(var(--border));border-radius:var(--radius-card);background:hsl(var(--card))}
 .editor-container .editor-group[hidden]{display:none}
 .editor-container .editor-group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid hsl(var(--border)/.7)}
 .editor-container .editor-group-head .editor-section{display:flex;align-items:center;gap:8px;margin:0;padding:0;border:0;font-size:var(--type-body);font-weight:var(--weight-heading,600);color:hsl(var(--foreground));text-transform:none;letter-spacing:0}
-.editor-container .editor-group-index{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:hsl(var(--primary)/.12);color:hsl(var(--primary));font-size:var(--type-caption);font-weight:700;flex:none}
+.editor-container .editor-group-index{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:var(--radius-control);background:hsl(var(--primary)/.12);color:hsl(var(--primary));font-size:var(--type-caption);font-weight:700;flex:none}
 .editor-container .editor-group-hint{margin:0;font-size:var(--type-caption);color:hsl(var(--muted-foreground))}
 .editor-container .editor-group-grid{margin:0;gap:12px 16px}
 .editor-container .editor-disclosure{grid-column:1/-1;display:flex;justify-content:flex-start}
@@ -15,20 +15,9 @@
 .editor-container .form-intro{margin:0 0 4px;font-size:var(--type-label)}
 .editor-container>form.form-grid{gap:12px}
 
-/* ---- Clinic Group editor (approved reference): pale-blue icon strips; Assignment beside Status.
-   Scoped semantic variant: the reference values re-bind the EXISTING tokens only inside this
-   dialog (primary #1557BD, border #CFDBED, strip #E3EDFC, control 9px, section/dialog 12px).
-   :root, other dialogs and other Editor consumers keep #1552B0 / 8px. ---- */
-/* Exact HSL of #1557BD / #CFDBED / #E3EDFC. Portaled menus receive data-ui-variant via UiVariantContext. */
-:is(.app-dialog:has(form[data-editor-kind=clinic]),.dq-popover[data-ui-variant=clinic-reference]){
-  --primary:216.43 80% 41.18%;--dq-blue:#1557BD;--border:216 45.45% 87.06%;--input:216 45.45% 87.06%;
-  --clinic-ref-strip:216 80.65% 93.92%;--dq-blue-strong:#10499F;--ring:215.38 70.91% 56.86%;--surface-hover:#E7F0FF;--ink:#14294B;--soft:#536783;--foreground:217.09 57.89% 18.63%;--muted-foreground:215 22.43% 41.96%;--radius-control:9px;--radius:9px;--radius-md:9px;--radius-lg:9px;
-}
-.app-dialog:has(form[data-editor-kind=clinic]){border-radius:12px}
-.app-dialog:has(form[data-editor-kind=clinic]) :is(input,textarea,button):focus-visible,
-.dq-popover[data-ui-variant=clinic-reference] :is(input,button):focus-visible{outline-color:hsl(var(--ring))}
-.app-dialog:has(form[data-editor-kind=clinic]) :is(input,textarea):focus:not([aria-invalid=true]){border-color:hsl(var(--ring))}
-.app-dialog:has(form[data-editor-kind=clinic]) .searchable-select-chip{background:var(--surface-hover);border-color:hsl(var(--border));color:var(--ink)}
+/* ---- Clinic Group editor: layout only. The former scoped palette re-binding (#1557BD / 9px)
+   was a parallel token set and is RETIRED by docs/ui/digiq-unified-addendum.md R-01; it now
+   inherits the single :root v2 tokens like every other dialog. ---- */
 /* Classification: Category beside Specialities using ClinicMetadataFields' own children. */
 @container (min-width:560px){
   .editor-container form[data-editor-kind=clinic] [data-testid=clinic-metadata-fields]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;align-items:start}
@@ -41,7 +30,7 @@
 .editor-container form[data-editor-kind=clinic] .editor-group-hint{flex-basis:100%;margin-top:-2px}
 .editor-container form[data-editor-kind=clinic] textarea{min-height:64px}
 .editor-container form[data-editor-kind=clinic] .editor-group-grid>[data-field-width=adminId]{grid-column:1/-1}
-.editor-container form[data-editor-kind=clinic] .editor-group-head{margin:0 0 8px;padding:6px 16px;background:hsl(var(--clinic-ref-strip));border-bottom:1px solid hsl(var(--border));border-radius:11px 11px 0 0}
+.editor-container form[data-editor-kind=clinic] .editor-group-head{margin:0 0 8px;padding:8px 16px;background:hsl(var(--clinic-ref-strip));border-bottom:1px solid hsl(var(--border));border-radius:var(--radius-card) var(--radius-card) 0 0}
 .editor-container form[data-editor-kind=clinic] .editor-group-head .editor-section{font-size:var(--type-body)}
 .editor-container form[data-editor-kind=clinic] .editor-group-icon{display:inline-flex;color:hsl(var(--primary))}
 .editor-container form[data-editor-kind=clinic] .editor-group-grid{padding:0 16px}
@@ -82,11 +71,8 @@
 .editor-container .editor-group-grid>[data-field-width]>.form-field{flex:1 1 auto}
 @container (min-width:900px){.editor-container .editor-group-grid .form-field>.form-field-label{align-items:flex-end}}
 
-/* ---- Dialogs: header stays put, body scrolls, footer readable on laptop heights ---- */
-.app-dialog{max-height:min(92dvh,880px)}
+/* Header positioning only. Geometry and footer presentation belong to app-dialog.css. */
 .app-dialog-header{position:sticky;top:0;z-index:3;background:hsl(var(--card))}
-.app-dialog-body .form-footer,.app-dialog-footer{background:hsl(var(--card));box-shadow:0 -8px 16px -12px hsl(var(--foreground)/.25)}
-@media (max-height:760px){.app-dialog{max-height:96dvh}}
 
 /* ---- System Users: icon action column never clips ---- */
 [data-testid="system-users"] .col-actions{width:56px;min-width:56px;text-align:center}
@@ -199,21 +185,21 @@ tr.is-linked>td:first-child{box-shadow:inset 4px 0 0 hsl(var(--primary)),inset 0
 
 /* ---- Workspace search: fixed input + category tabs ---- */
 .workspace-command .ws-sticky{position:sticky;top:0;z-index:2;display:grid;gap:8px;padding-bottom:12px;background:hsl(var(--background));border-bottom:1px solid hsl(var(--border))}
-.workspace-command .ws-input{display:flex;align-items:center;gap:8px;border:1px solid hsl(var(--border));border-radius:12px;padding:0 12px;background:hsl(var(--card))}
+.workspace-command .ws-input{display:flex;align-items:center;gap:8px;border:1px solid hsl(var(--border));border-radius:var(--radius-card);padding:0 12px;background:hsl(var(--card))}
 .workspace-command .ws-input:focus-within{border-color:hsl(var(--primary))}
 .workspace-command .ws-input input{border:0;flex:1;min-height:48px;font-size:var(--type-body-lg);background:transparent;outline:none;box-shadow:none}
 .workspace-command .ws-more{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;font-weight:600;color:var(--soft)}
-.workspace-command .ws-tab-count{font-size:var(--type-caption);padding:0 4px;border-radius:6px;background:hsl(var(--muted))}
+.workspace-command .ws-tab-count{font-size:var(--type-caption);padding:0 4px;border-radius:var(--radius-badge);background:hsl(var(--muted))}
 .workspace-command .row-menu-trigger.text-trigger{background:transparent;border:0;padding:0}
 .workspace-command .ws-note{font-size:var(--type-caption)}
 .workspace-command .ws-body{display:grid;gap:12px}
 .workspace-command .ws-directory-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .workspace-command .ws-count{margin-left:auto;font-size:var(--type-caption);font-weight:500;color:var(--soft)}
-.workspace-command .ws-see-all{margin-left:8px;min-height:32px;padding:0 8px;border-radius:6px;font-size:var(--type-caption)}
+.workspace-command .ws-see-all{margin-left:8px;min-height:32px;padding:0 8px;border-radius:var(--radius-badge);font-size:var(--type-caption)}
 .workspace-command .ws-error{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .workspace-command .ws-load-more{justify-self:start;margin-top:8px}
 .workspace-command .ws-skeleton{display:grid;gap:8px}
-.workspace-command .ws-skeleton span{display:block;height:40px;border-radius:8px;background:hsl(var(--muted));animation:ws-pulse 1.2s ease-in-out infinite}
+.workspace-command .ws-skeleton span{display:block;height:40px;border-radius:var(--radius-control);background:hsl(var(--muted));animation:ws-pulse 1.2s ease-in-out infinite}
 @keyframes ws-pulse{50%{opacity:.5}}
 .workspace-command-results small{display:block;color:var(--soft)}
 @media(max-width:640px){.workspace-command .ws-directory-pair{grid-template-columns:1fr}}
@@ -255,15 +241,15 @@ tr.is-linked>td:first-child{box-shadow:inset 4px 0 0 hsl(var(--primary)),inset 0
 .qr-standalone{padding:24px 12px;max-width:504px;margin:0 auto}
 .qr-inputs,.qr-result{display:flex;flex-direction:column;gap:12px;min-width:0}
 .qr-inputs .toolbar{display:flex;flex-wrap:wrap;gap:8px}
-.qr-camera{position:relative;width:100%;height:clamp(120px,30dvh,240px);background:#000;border-radius:12px;overflow:hidden}
-.qr-upload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:136px;padding:12px;border:2px dashed hsl(var(--border));border-radius:12px;cursor:pointer}
+.qr-camera{position:relative;width:100%;height:clamp(120px,30dvh,240px);background:var(--ink);border-radius:var(--radius-card);overflow:hidden}
+.qr-upload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:136px;padding:12px;border:2px dashed hsl(var(--border));border-radius:var(--radius-card);cursor:pointer}
 .qr-upload input{max-width:100%;min-width:0}
 .qr-actions{display:flex;flex-wrap:wrap;gap:8px}
 .qr-outcome h3{display:flex;align-items:center;gap:8px;margin:0}
 .qr-result p,.qr-outcome p{margin:4px 0;overflow-wrap:anywhere}
 .qr-progress{padding:24px 0}
 .inherited-summary { display: flex; flex-direction: column; gap: 12px; }
-.inherited-clinic { border: 1px solid hsl(var(--border)); border-radius: 8px; padding: 12px 16px; background: hsl(var(--muted) / 0.4); display: flex; flex-direction: column; gap: 8px; }
+.inherited-clinic { border: 1px solid hsl(var(--border)); border-radius: var(--radius-control); padding: 12px 16px; background: hsl(var(--muted) / 0.4); display: flex; flex-direction: column; gap: 8px; }
 .inherited-clinic header { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .inherited-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 0; }
 .inherited-facts dt { font-size: var(--type-caption); color: hsl(var(--muted-foreground)); }

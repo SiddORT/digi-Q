@@ -143,7 +143,7 @@ export function SearchableMultiSelect({
         <div
           className={cn(
             "searchable-multi-select-control relative flex min-w-0 max-w-full min-h-[var(--control-md)] w-full items-center justify-between rounded-lg border border-border bg-white px-2 py-1.5 text-sm shadow-sm transition-all focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15",
-            disabled && "opacity-50 cursor-not-allowed bg-slate-50",
+            disabled && "cursor-not-allowed bg-[var(--dq-disabled-bg)] text-[color:var(--text-disabled)] border-[color:var(--dq-line)]",
             error && "border-destructive focus-within:border-destructive focus-within:ring-destructive/15"
           )}
         >
@@ -178,7 +178,7 @@ export function SearchableMultiSelect({
               value.map((v) => (
                 <span
                   key={v}
-                  className="searchable-select-chip inline-flex min-w-0 max-w-full items-center gap-1 rounded-md bg-teal-50 border border-teal-100 px-2 py-1 text-xs font-medium text-teal-800 pointer-events-auto"
+                  className="searchable-select-chip inline-flex min-w-0 max-w-full items-center gap-1 rounded-md bg-[var(--surface-selected)] border border-[color:var(--dq-primary-light)] px-2 py-1 text-xs font-medium text-[color:var(--dq-blue-pressed)] pointer-events-auto"
                 >
                   <span className="min-w-0 break-words pointer-events-none">
                     {displayLabel(v)}
@@ -186,11 +186,11 @@ export function SearchableMultiSelect({
                   {!disabled && (
                     <button
                       type="button"
-                      className="searchable-select-remove ml-0.5 shrink-0 rounded-sm hover:bg-teal-200/50 p-0.5 focus:outline-none focus:ring-2 focus:ring-teal-500/30 transition-colors border-none min-h-0 h-auto"
+                      className="searchable-select-remove ml-0.5 shrink-0 rounded-sm hover:bg-[var(--dq-primary-light)] p-0.5 focus:outline-none focus-visible:outline-2 focus-visible:outline-[color:var(--dq-blue)] transition-colors border-none min-h-0 h-auto"
                       onClick={(e) => removeValue(e, v)}
                       aria-label={`Remove ${displayLabel(v)}`}
                     >
-                      <X className="h-3 w-3 pointer-events-none text-teal-600 hover:text-teal-900" />
+                      <X className="h-3 w-3 pointer-events-none text-[color:var(--dq-blue)] hover:text-[color:var(--dq-blue-pressed)]" />
                     </button>
                   )}
                 </span>
@@ -202,7 +202,7 @@ export function SearchableMultiSelect({
             {value.length > 0 && !disabled && (
               <button
                 type="button"
-                className="searchable-select-clear flex h-6 w-6 items-center justify-center rounded-md hover:bg-slate-100 text-muted-foreground hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors border-none p-0"
+                className="searchable-select-clear flex h-6 w-6 items-center justify-center rounded-md hover:bg-[var(--surface-hover)] text-muted-foreground hover:text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors border-none p-0"
                 style={{ minHeight: "auto" }}
                 onClick={clearAll}
                 aria-label="Clear all"
@@ -214,7 +214,7 @@ export function SearchableMultiSelect({
               {isActuallyLoading && !open ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
-                <ChevronsUpDown className="h-3.5 w-3.5 opacity-50" />
+                <ChevronsUpDown className="h-3.5 w-3.5 text-[color:var(--text-muted)]" />
               )}
             </div>
           </div>
@@ -223,7 +223,7 @@ export function SearchableMultiSelect({
         <PopoverContent 
           id={popupId}
           aria-label={label || placeholder}
-          className="searchable-select-popup p-0 bg-white border border-border shadow-lg rounded-lg z-[100] overflow-hidden"
+          className="searchable-select-popup p-0 bg-[var(--dq-surface)] border border-border shadow-[var(--shadow-dropdown)] rounded-lg z-[100] overflow-hidden"
           align="start"
           style={{ width: "var(--radix-popover-trigger-width)" }}
         >
@@ -258,7 +258,7 @@ export function SearchableMultiSelect({
                           "mr-2 flex h-4 w-4 items-center justify-center rounded-sm border",
                           isSelected
                             ? "bg-primary border-primary text-primary-foreground"
-                            : "border-border opacity-50 [&_svg]:invisible"
+                            : "border-[color:var(--dq-control-boundary)] bg-[var(--dq-surface)] [&_svg]:invisible"
                         )}
                       >
                         <Check className={cn("h-3 w-3")} />

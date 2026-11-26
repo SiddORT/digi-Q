@@ -652,3 +652,17 @@ mtime_ms = 1795522127139
 storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/38ac1d6c-632a-4e09-a790-9b321f43333c/a5e5cbf0-a72b-4967-b71f-1496e1091cc1"
 storage_version_token = "1795522164180644"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "FQXGUv7s10geqtnPgeSOu"
+uri = "file://generated-artifacts/ui-unification/digiq-styling-verification.html"
+type = "html"
+title = "DigiQ styling verification"
+description = "Before-and-after screenshots, coverage, regression results and explicit verification limits."
+logical_id = "f9bc1146-dfd6-4609-93b7-5961f84f01a0"
+content_hash = "sha256:a94e5d46c17793d87b3a522c3d321853d55af1428427416b7ad3bb622671f310"
+size = 293145
+mtime_ms = 1795526591725
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:fce40b3a-c256-43dd-b589-43400e5aa32b/f9bc1146-dfd6-4609-93b7-5961f84f01a0/2ad85061-7339-41d6-b4a3-ecf95600b9a2"
+storage_version_token = "1795526766636006"
+content_type = "text/html"

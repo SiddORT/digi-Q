@@ -348,11 +348,12 @@ for (const width of [1366, 820, 390]) {
       await shared.click();
       await actual.click();
       await actual.evaluate(el => (el as HTMLElement).blur());
-      await expect(actual).toHaveCSS("background-color", "rgb(233, 241, 255)");
-      await expect(shared).toHaveCSS("background-color", "rgb(233, 241, 255)");
+      // Unified v2 selected tint #E8EEFC; retain exact cross-owner/state checks.
+      await expect(actual).toHaveCSS("background-color", "rgb(232, 238, 252)");
+      await expect(shared).toHaveCSS("background-color", "rgb(232, 238, 252)");
       expect(await actual.evaluate(styleOf)).toEqual(await shared.evaluate(styleOf));
       const inactiveName = name === "Booking" ? "Details" : "Booking";
-      await expect(tab(page, inactiveName)).toHaveCSS("color", "rgb(86, 101, 125)");
+      await expect(tab(page, inactiveName)).toHaveCSS("color", "rgb(71, 85, 105)");
       expect(await tab(page, inactiveName).evaluate(styleOf)).toEqual(await page.getByTestId("standard-tabs").getByRole("tab", { name: inactiveName, exact: true }).evaluate(styleOf));
       await page.keyboard.press("Tab");
       await actual.focus();

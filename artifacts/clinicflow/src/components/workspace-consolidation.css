@@ -12,8 +12,6 @@
 .field-grid>.field-cell:has(.address-fields),.form-grid>:has(>.address-fields){grid-column:1/-1!important}
 .phone-input{align-items:stretch}
 .schedule-bar .workspace-tabs{margin:0}
-.app-dialog-wide.app-dialog-medium{max-width:min(820px,calc(100vw - 1.5rem))}
-@media(max-width:639px){.app-dialog-wide.app-dialog-medium{max-width:100vw}}
 
 /* Add Staff (create only): paired rows, passive verification, role/clinic/locations row. Edit layout is untouched. */
 .staff-account-fields{display:contents}
@@ -22,7 +20,7 @@
 /* Full-row compound mobile; associated status reserves label space instead of
    reducing one of the paired account inputs or creating an empty helper row. */
 .staff-account-mobile>.phone-input{width:100%;grid-template-columns:minmax(6.5rem,8rem) minmax(0,1fr);align-items:stretch}
-.staff-verify{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap}
+.staff-verify{display:inline-flex;align-items:center;gap:8px;flex:none;white-space:nowrap}
 .staff-verify .badge{color:var(--feedback-error-fg);background:var(--feedback-error-bg)}
 .staff-password-help{grid-column:1/-1;margin-top:-4px}
 .staff-create-section .staff-role-picker{max-width:none}
@@ -35,9 +33,9 @@
 .staff-create .staff-role-cell .staff-role-picker{margin:0}
 .staff-create .staff-role-cell .searchable-select-field{gap:4px}
 .staff-create .staff-role-cell .searchable-select-field>label{display:flex;align-items:center;gap:4px;min-height:24px}
-.staff-create .doctor-context-value{display:flex;align-items:center;min-height:var(--staff-value-height,40px);padding:6px 12px;border:1px solid hsl(var(--border));border-radius:var(--radius-control);background:hsl(var(--muted)/.6);line-height:1.4;overflow-wrap:anywhere;font-weight:600}
+.staff-create .doctor-context-value{display:flex;align-items:center;min-height:var(--staff-value-height,40px);padding:8px 12px;border:1px solid hsl(var(--border));border-radius:var(--radius-control);background:hsl(var(--muted)/.6);line-height:1.4;overflow-wrap:anywhere;font-weight:600}
 .staff-create{--staff-value-height:40px}
-.staff-create .staff-assignment-row :is(.searchable-select-control,.searchable-multi-select-control){min-height:var(--staff-value-height);height:auto;padding-block:6px}
+.staff-create .staff-assignment-row :is(.searchable-select-control,.searchable-multi-select-control){min-height:var(--staff-value-height);height:auto;padding-block:8px}
 .staff-create .staff-assignment-row .searchable-select-field{gap:4px}
 .staff-create .staff-assignment-row .searchable-select-control>span{overflow-wrap:anywhere}
 /* Keep the 44px clear hit target from adding its own height + vertical padding

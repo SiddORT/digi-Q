@@ -17,7 +17,7 @@
 .appt-history-reason{white-space:pre-wrap;margin-top:2px}
 .appt-history-actor small{color:var(--soft)}
 .appt-history-skeleton{display:grid;gap:8px}
-.appt-history-skeleton span{display:block;height:14px;border-radius:6px;background:hsl(var(--border));opacity:.6;animation:appt-pulse 1.4s ease-in-out infinite}
+.appt-history-skeleton span{display:block;height:14px;border-radius:var(--radius-badge);background:hsl(var(--border));opacity:.6;animation:appt-pulse 1.4s ease-in-out infinite}
 @keyframes appt-pulse{50%{opacity:.25}}
 @media(max-width:1023px){.appt-details-pair{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){

@@ -1,13 +1,13 @@
 /* Shared foundation components. Uses only approved tokens (index.css :root) and existing app colors. */
 .form-field{min-width:0}
 .form-field>.form-field-label{display:flex;font-size:var(--type-label);font-weight:600;color:var(--ink)}
-.form-field-required{color:var(--danger,#b3261e)}
+.form-field-required{color:var(--danger)}
 .form-field > .form-field-label > label { display:inline; flex-direction:initial; gap:0; }
 .form-field-required { white-space:nowrap; }
 .form-field-help { display:block; }
 .form-actions button,.loading-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; }
 .form-actions button svg,.loading-button svg { flex-shrink:0; }
-.pin-locality[aria-pressed="true"] { border-color:var(--dq-blue); background:#e1efeb; color:var(--navy); font-weight:700; }
+.pin-locality[aria-pressed="true"] { border-color:var(--dq-blue); background:var(--dq-line); color:var(--navy); font-weight:700; }
 [data-sonner-toast] .app-toast-close[data-close-button] {
   position:absolute; top:0; left:0; right:auto; transform:translate(-25%,-25%);
   width:44px; height:44px; min-width:44px; min-height:44px; padding:0; flex-shrink:0;
@@ -16,12 +16,12 @@
 [data-sonner-toast] .app-toast-close:focus-visible { outline:3px solid var(--dq-blue); outline-offset:2px; }
 .form-field-optional{font-weight:450;color:var(--soft)}
 .form-field-error{font-weight:550}
-.form-field [aria-invalid="true"]{border-color:var(--danger,#b3261e)}
+.form-field [aria-invalid="true"]{border-color:var(--dq-error)}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .form-grid>.span-2{grid-column:1/-1}
 @media(max-width:639px){.form-grid{grid-template-columns:1fr}}
-.form-summary{border:1px solid #f4cbc7;background:#fdecea;color:var(--danger,#b3261e);border-radius:var(--radius);padding:12px 12px;font-size:var(--type-label)}
-.form-summary:focus{outline:2px solid var(--danger,#b3261e);outline-offset:2px}
+.form-summary{border:1px solid var(--feedback-error-border);background:var(--feedback-error-bg);color:var(--danger);border-radius:var(--radius);padding:12px 12px;font-size:var(--type-label)}
+.form-summary:focus{outline:2px solid var(--danger);outline-offset:2px}
 
 .password-input{position:relative}
 .password-input>input{padding-right:48px}
@@ -29,7 +29,7 @@
 .password-input>.password-toggle:hover{background:transparent;color:var(--ink)}
 .password-checklist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--type-caption);color:var(--soft)}
 .password-checklist li{display:inline-flex;align-items:center;gap:4px}
-.password-checklist li[data-met="true"]{color:var(--ok,#1f7a4a)}
+.password-checklist li[data-met="true"]{color:var(--ok,var(--feedback-success-fg))}
 
 .loading-button{position:relative}
 .loading-button[aria-busy="true"]{cursor:progress}
@@ -38,13 +38,13 @@
 @media (prefers-reduced-motion:reduce){.loading-button .loading-button-spin{animation-duration:2.4s}}
 
 .empty-state{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:var(--space-2);padding:var(--space-3) var(--space-4);color:var(--soft)}
-.empty-state-icon{width:var(--control-sm);height:var(--control-sm);border-radius:var(--radius-control);display:grid;place-items:center;background:#eef4fc;color:var(--teal)}
+.empty-state-icon{width:var(--control-sm);height:var(--control-sm);border-radius:var(--radius-control);display:grid;place-items:center;background:var(--surface-selected);color:var(--teal)}
 .empty-state h3{color:var(--ink)}
 .empty-state p{max-width:72ch;font-size:var(--type-label)}
 .empty-state .empty-state-actions{display:flex;flex-wrap:wrap;gap:var(--space-2);justify-content:flex-start;margin-top:8px}
-.error-state .empty-state-icon{background:#fdecea;color:var(--danger,#b3261e)}
+.error-state .empty-state-icon{background:var(--feedback-error-bg);color:var(--danger)}
 
-.skeleton-line{display:block;height:12px;border-radius:6px;background:#eef4fc;animation:sk-pulse 1.4s ease-in-out infinite}
+.skeleton-line{display:block;height:12px;border-radius:var(--radius-badge);background:var(--surface-selected);animation:sk-pulse 1.4s ease-in-out infinite}
 .skeleton-rows{display:grid;gap:12px;padding:16px 16px}
 .skeleton-row{display:grid;grid-template-columns:2fr 1fr 1fr 80px;gap:16px}
 @keyframes sk-pulse{50%{opacity:.5}}
@@ -52,9 +52,8 @@
 @media (prefers-reduced-motion:reduce){.skeleton-line{animation:none}}
 
 .confirm-dialog-body{display:grid;gap:12px;font-size:var(--type-body)}
-.confirm-dialog-body .confirm-dialog-error{color:var(--danger,#b3261e);font-size:var(--type-label)}
+.confirm-dialog-body .confirm-dialog-error{color:var(--danger);font-size:var(--type-label)}
 .confirm-dialog-footer{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
-.button.danger-solid{background:var(--danger,#b3261e);border-color:var(--danger,#b3261e);color:#fff}
-.button.danger-solid:hover{background:#a2302a;border-color:#a2302a}
+/* .button.danger-solid colours: owned by index.css v2.1 button-state block (R-02). */
 
 .toast-bulk-failures{margin:8px 0 0;padding-left:16px;font-size:var(--type-caption);max-height:120px;overflow:auto}

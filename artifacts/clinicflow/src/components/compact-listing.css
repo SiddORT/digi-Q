@@ -6,7 +6,7 @@
 .workspace .filter-bar-row.has-title{flex-wrap:wrap;gap:var(--space-2);row-gap:var(--space-2)}
 .workspace .filter-bar-title{display:flex;align-items:baseline;gap:var(--space-2);flex:1 1 auto;min-width:0;order:-2}
 .workspace .filter-bar-title h2{margin:0;font-size:var(--type-section);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.workspace .listing-count{font-size:var(--type-label);font-weight:650;font-variant-numeric:tabular-nums;color:var(--soft);background:#eef3fa;border-radius:var(--radius-badge);padding:0 var(--space-2);line-height:20px}
+.workspace .listing-count{font-size:var(--type-label);font-weight:650;font-variant-numeric:tabular-nums;color:var(--soft);background:var(--surface-selected);border-radius:var(--radius-badge);padding:0 var(--space-2);line-height:20px}
 .workspace .filter-bar-status{order:-1;flex:0 1 auto;display:flex;align-items:center;min-width:0;max-width:100%}
 .workspace .filter-bar-status .sq-status-tabs{margin:0;flex-wrap:nowrap;gap:var(--space-1);min-width:0;max-width:100%;overflow-x:auto}
 .workspace .filter-bar-status .sq-status-tabs button{min-height:var(--cw-ctl-sm);padding:var(--space-1) var(--space-3)}
@@ -26,25 +26,25 @@
 .workspace details.listing-disclosure>summary{min-height:var(--cw-ctl);padding:var(--space-2) var(--space-3);font-size:var(--type-label)}
 
 /* Bulk outcome summary: one line, failures visible without expanding */
-.workspace .result-summary{margin:0 0 var(--space-2);border:1px solid var(--dq-line-soft,#e2e9f3);border-radius:var(--radius-control);background:var(--dq-surface,#fff);font-size:var(--type-label)}
-.workspace .result-summary.has-failures{border-color:#efc3bf;background:#fff8f6}
+.workspace .result-summary{margin:0 0 var(--space-2);border:1px solid var(--dq-line-soft,var(--dq-line));border-radius:var(--radius-control);background:var(--dq-surface);font-size:var(--type-label)}
+.workspace .result-summary.has-failures{border-color:var(--feedback-error-border);background:var(--feedback-error-bg)}
 .workspace .result-summary>summary{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2);min-height:var(--control-sm);padding:var(--space-1) var(--space-3);cursor:pointer;list-style:none}
 .workspace .result-summary>summary::-webkit-details-marker{display:none}
 .workspace .result-summary>summary>span{color:var(--soft)}
-.workspace .result-summary .result-failed{color:#a2302a;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.workspace .result-summary .result-failed{color:var(--feedback-error-fg);font-weight:650;text-decoration:underline;text-underline-offset:2px}
 .workspace .result-summary .result-dismiss{margin-left:auto;min-height:26px;width:26px;padding:0;border:0;background:none;font-size:var(--type-body-lg);line-height:1}
 .workspace .result-summary ul{margin:0;padding:0 var(--space-3) var(--space-2) var(--space-6);max-height:180px;overflow:auto}
 .workspace .result-summary li{overflow-wrap:anywhere}
-.workspace .result-summary li.failed{color:#a2302a}
+.workspace .result-summary li.failed{color:var(--feedback-error-fg)}
 
 /* Pagination: single slim footer row */
-.workspace .admin-listing-table .pagination{border-top:1px solid var(--dq-line-soft,#e2e9f3)}
+.workspace .admin-listing-table .pagination{border-top:1px solid var(--dq-line-soft,var(--dq-line))}
 .workspace .pagination label{margin:0}
 
 /* Sidebar collapse toggle (desktop only) */
 .workspace .sidebar-collapse-toggle{display:none}
 @media screen and (min-width:901px){
-  .workspace .sidebar-collapse-toggle{display:flex;align-items:center;gap:var(--space-2);width:100%;min-height:30px;margin:0 0 var(--space-1);padding:var(--space-1) var(--space-3);border:0;background:none;color:var(--soft);font-size:var(--type-label);justify-content:flex-start}
+  .workspace .sidebar-collapse-toggle{display:flex;align-items:center;gap:var(--space-2);width:100%;min-height:32px;margin:0 0 var(--space-1);padding:var(--space-1) var(--space-3);border:0;background:none;color:var(--soft);font-size:var(--type-label);justify-content:flex-start}
   .workspace .sidebar-collapse-toggle:hover{background:var(--surface-hover);color:var(--dq-blue)}
   .workspace.sidebar-collapsed .sidebar{width:var(--sidebar-width-collapsed);padding-inline:var(--space-2);overflow-x:hidden}
   .workspace.sidebar-collapsed .workspace-main{margin-left:var(--sidebar-width-collapsed);width:calc(100% - var(--sidebar-width-collapsed))}
@@ -52,7 +52,7 @@
   .workspace.sidebar-collapsed .wnav-label,.workspace.sidebar-collapsed .workspace-label,.workspace.sidebar-collapsed .help-card{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .workspace.sidebar-collapsed .wnav-link,.workspace.sidebar-collapsed .sidebar-collapse-toggle,.workspace.sidebar-collapsed .logout{justify-content:center;padding-inline:0}
   .workspace.sidebar-collapsed .wnav-chevron{display:none}
-  .workspace.sidebar-collapsed .wnav-group.flat{display:flex;flex-direction:column;gap:var(--space-1);padding-top:var(--space-1);border-top:1px solid var(--dq-line-soft,#e2e9f3)}
+  .workspace.sidebar-collapsed .wnav-group.flat{display:flex;flex-direction:column;gap:var(--space-1);padding-top:var(--space-1);border-top:1px solid var(--dq-line-soft,var(--dq-line))}
   .workspace.sidebar-collapsed .brand{justify-content:center;overflow:hidden;max-width:100%}
   .workspace.sidebar-collapsed .brand img,.workspace.sidebar-collapsed .brand-logo{max-width:44px;object-fit:contain;object-position:left}
 }
@@ -82,7 +82,7 @@
   .workspace .table-scroll tbody{display:table-row-group}
   .workspace .table-scroll thead tr{position:static;top:auto;left:auto}
   .workspace .table-scroll tr{display:table-row;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible;padding:0}
-  .workspace .table-scroll th,.workspace .table-scroll td{display:table-cell;width:auto;min-height:0;position:static;border-bottom:1px solid var(--dq-line-soft,#e2e9f3)}
+  .workspace .table-scroll th,.workspace .table-scroll td{display:table-cell;width:auto;min-height:0;position:static;border-bottom:1px solid var(--dq-line-soft,var(--dq-line))}
   .workspace .table-scroll td::before{content:none;display:none}
   .workspace .table-scroll td.col-select,.workspace .table-scroll th.col-select{width:44px;min-width:44px}
   .workspace .table-scroll td.col-actions,.workspace .table-scroll th.col-actions{width:132px;min-width:132px;white-space:nowrap;text-align:right}

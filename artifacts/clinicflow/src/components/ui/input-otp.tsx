@@ -10,7 +10,7 @@ const InputOTP = React.forwardRef<
   <OTPInput
     ref={ref}
     containerClassName={cn(
-      'flex items-center gap-2 has-[:disabled]:opacity-50',
+      'flex items-center gap-2 has-[:disabled]:text-[color:var(--text-disabled)]',
       containerClassName,
     )}
     className={cn('disabled:cursor-not-allowed', className)}
@@ -23,7 +23,7 @@ const InputOTPGroup = React.forwardRef<
   React.ElementRef<'div'>,
   React.ComponentPropsWithoutRef<'div'>
 >(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn('flex items-center', className)} {...props} />
+  <div ref={ref} className={cn('otp-slots flex items-center gap-2', className)} {...props} />
 ));
 InputOTPGroup.displayName = 'InputOTPGroup';
 
@@ -38,8 +38,8 @@ const InputOTPSlot = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        'relative flex h-9 w-9 items-center justify-center border-y border-r border-input text-sm shadow-sm transition-all first:rounded-l-md first:border-l last:rounded-r-md',
-        isActive && 'z-10 ring-1 ring-ring',
+        'otp-slot relative flex h-12 w-11 items-center justify-center rounded-[var(--radius-control)] border border-[var(--dq-control-boundary)] bg-[var(--dq-surface)] text-base font-semibold tabular-nums text-[var(--ink)]',
+        isActive && 'active z-10 outline outline-2 outline-offset-2 outline-[var(--dq-blue)]',
         className,
       )}
       {...props}

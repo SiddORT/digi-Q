@@ -49,7 +49,8 @@ test("label keeps its field association, visible text and disabled styling", () 
   assert.match(html, /<label/);
   assert.match(html, /for="clinic-name"/);
   assert.match(html, /Clinic name/);
-  assert.match(html, /peer-disabled:opacity-70/);
+  assert.match(html, /peer-disabled:text-\[var\(--text-disabled\)\]/);
+  assert.match(html, /text-\[length:var\(--type-label\)\]/);
 });
 
 test("tooltip keeps its accessible trigger without adding closed content", () => {

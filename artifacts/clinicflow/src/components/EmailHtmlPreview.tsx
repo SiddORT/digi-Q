@@ -15,6 +15,6 @@ export function EmailHtmlPreview({ html }: { html: string }) {
       onClick={() => setRemote(true)}>Load External Logo (Contacts the Image Host)</button>}
     <iframe title="Rendered email preview" sandbox="" referrerPolicy="no-referrer"
       srcDoc={emailPreviewDocument(html, remote)} data-testid="email-html-preview"
-      style={{ display: "block", width: "100%", height: 680, border: "1px solid #dfe7f1", borderRadius: 8, background: "#f2f5f9" }} />
+      style={{ display: "block", width: "100%", height: 680, border: "1px solid var(--dq-line)", borderRadius: "var(--radius-card)", background: "var(--dq-section-bg)" }} />
   </div>;
 }

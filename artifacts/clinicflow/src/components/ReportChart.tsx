@@ -17,14 +17,14 @@ export function ReportChart({ rows, page, totalPages }: { rows?: Row[]; page?: n
       <small className="muted">{rows.length > 20 ? "First 20 rows of this page" : "Rows on this page"}{totalPages && totalPages > 1 ? ` · Page ${page ?? 1} of ${totalPages}` : ""}</small></div>
     <div className="report-chart-canvas"><ResponsiveContainer width="100%" height={240}>
       <BarChart accessibilityLayer data={data} margin={{ top: 8, right: 8, bottom: 0, left: -16 }}>
-        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
-        <XAxis dataKey="name" tick={{ fontSize: 12 }} interval="preserveStartEnd" minTickGap={18} tickFormatter={(v: string) => v.length > 14 ? `${v.slice(0, 13)}…` : v} />
-        <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
-        <Tooltip /><Legend wrapperStyle={{ fontSize: 12 }} />
-        <Bar dataKey="Completed" stackId="o" fill="#2f6fd6" />
-        <Bar dataKey="Absent" stackId="o" fill="#d08a2c" />
-        <Bar dataKey="Cancelled" stackId="o" fill="#b6475a" />
-        <Bar dataKey="Other" stackId="o" fill="#8fa6c4" radius={[4, 4, 0, 0]} />
+        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--dq-line)" />
+        <XAxis stroke="var(--dq-line)" tickLine={false} dataKey="name" tick={{ fontSize: 12, fill: "var(--text-muted)" }} interval="preserveStartEnd" minTickGap={18} tickFormatter={(v: string) => v.length > 14 ? `${v.slice(0, 13)}…` : v} />
+        <YAxis stroke="var(--dq-line)" tickLine={false} allowDecimals={false} tick={{ fontSize: 12, fill: "var(--text-muted)" }} />
+        <Tooltip contentStyle={{ background: "var(--dq-surface)", border: "1px solid var(--dq-line)", borderRadius: "var(--radius-control)", boxShadow: "var(--shadow-dropdown)", fontSize: 12, color: "var(--ink)" }} /><Legend wrapperStyle={{ fontSize: 12 }} />
+        <Bar isAnimationActive={false} dataKey="Completed" stackId="o" fill="var(--dq-chart-2)" />
+        <Bar isAnimationActive={false} dataKey="Absent" stackId="o" fill="var(--dq-chart-4)" />
+        <Bar isAnimationActive={false} dataKey="Cancelled" stackId="o" fill="var(--dq-chart-3)" />
+        <Bar isAnimationActive={false} dataKey="Other" stackId="o" fill="var(--dq-chart-5)" radius={[4, 4, 0, 0]} />
       </BarChart>
     </ResponsiveContainer></div>
   </section>;

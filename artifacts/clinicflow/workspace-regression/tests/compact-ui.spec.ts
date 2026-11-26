@@ -43,9 +43,9 @@ for(const [width,height] of [[390,844],[768,900],[1024,640],[1366,768],[1920,108
     await page.getByRole("button",{name:"Toggle errors",exact:true}).click();
     await text.focus();
     await expect(text).toHaveCSS("outline-width","2px");
-    await expect(text).toHaveCSS("border-color","rgb(143, 31, 24)");
+    await expect(text).toHaveCSS("border-color","rgb(239, 68, 68)") /* v2 base error #EF4444 (addendum R-03) */;
     const focused=await text.evaluate(el=>({height:el.getBoundingClientRect().height,outline:getComputedStyle(el).outlineWidth,border:getComputedStyle(el).borderColor}));
-    expect(focused.height).toBe(expectedHeight);expect(focused.outline).toBe("2px");expect(focused.border).toBe("rgb(143, 31, 24)");
+    expect(focused.height).toBe(expectedHeight);expect(focused.outline).toBe("2px");expect(focused.border).toBe("rgb(239, 68, 68)");
     await expect(page.locator(".form-field-error")).toHaveCount(2);
     await expectFormBounds(page);
     await page.screenshot({path:info.outputPath("feedback.png")});
