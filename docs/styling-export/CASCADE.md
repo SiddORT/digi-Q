@@ -24,6 +24,10 @@ The original `@theme inline` mappings connect Tailwind colors and radii to app v
 
 **No generated utility sheet is claimed in this export.** Supporting installed Tailwind reset/theme CSS and animation CSS are separate licensed inputs, not a complete build. Reproducing generated utilities requires the original scan scope, dependencies and build. Auto-detection can see additional source/fixture strings unless explicitly excluded: the two explicit `@source not` lines must not be interpreted as an exhaustive scan allowlist.
 
+The separately authorized [production utility audit](PRODUCTION-UTILITY-AUDIT.md)
+records isolated build observations, source evidence and focused scan regressions.
+It does not add generated styles to this source handoff or approve replacement values.
+
 ## Cascade pressure points, not changes
 
 - `compact-ui.css:15–35` documents the semantic input owner and adds selectors designed to override legacy workspace sizing. `compact-workspace.css:84` and `:183–185` style broad workspace/dialog controls; `uniformity.css:172` also assigns form dimensions.
